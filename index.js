@@ -10,7 +10,7 @@
   }
 
   const APP_NAME = '时隙';
-  const RELEASE = {"id":"st-time-compass","version":"0.1.1","repository":"ChunShanYan007/ST-TimeCompass","history":[{"ver":"v0.1.1","date":"2026-12-21","items":["修复柏宝书时间源逐楼扫描漏读实际楼层的问题。","隐藏「当前聊天开关」中自动探测的聊天资料与附加字段勾选项。"]},{"ver":"v0.1.0","date":"2026-12-21","items":["支持消息摘要与柏宝书双时间源，新聊天自动沿用全局默认，旧聊天保留各自来源；新摘要缺日期时自动暂停相对天数推算。","发包前自动将历史摘要、柏宝书与世界书中的绝对日期换算为相对时间，支持跨日范围、跨年上下文顺延、空行分段承接，以及引号/书名号道具日期与明确出生日期保护。","支持多种消息摘要格式与本地试跑，可选随下一轮回复核对一次格式。切换预设时提示核对。","纪念日支持每年、每隔 N 天与仅一次，支持月日及起止区间、角色卡跨聊天共享；按剧情年份动态核算周岁，生日面板可查看出生时长与下次生日倒计时。","面板精简为单行最近记录地点（仅本地展示，不注入 AI），附发包自检、本地试查与带校验回滚的备份导入导出。","GitHub 扩展首次发布。发现新版时，点击版本号旁的「更新」查看日志，确认后安装，刷新后启用。点击版本号可手动检查或关闭自动检查。"]}]}; // @release
+  const RELEASE = {"id":"st-time-compass","version":"0.2.0","repository":"ChunShanYan007/ST-TimeCompass","history":[{"ver":"v0.2.0","date":"2026-12-22","items":["时间脉络新增「脉络 / 日历」原地切换，支持公历月历、全年 12 月年视图与自动闰年/跨年推算，点击日期可查看当天节日、纪念日与记录并快捷添加纪念日。","内置农历显示与三套节日分组（外国节日、传统节日、公历节日按国内通行日期），支持按组开关日历显示及单个节日独立控制是否参与当天首次对话提醒。"]},{"ver":"v0.1.1","date":"2026-12-21","items":["修复柏宝书时间源逐楼扫描漏读实际楼层的问题。","隐藏「当前聊天开关」中自动探测的聊天资料与附加字段勾选项。"]},{"ver":"v0.1.0","date":"2026-12-21","items":["支持消息摘要与柏宝书双时间源，新聊天自动沿用全局默认，旧聊天保留各自来源；新摘要缺日期时自动暂停相对天数推算。","发包前自动将历史摘要、柏宝书与世界书中的绝对日期换算为相对时间，支持跨日范围、跨年上下文顺延、空行分段承接，以及引号/书名号道具日期与明确出生日期保护。","支持多种消息摘要格式与本地试跑，可选随下一轮回复核对一次格式。切换预设时提示核对。","纪念日支持每年、每隔 N 天与仅一次，支持月日及起止区间、角色卡跨聊天共享；按剧情年份动态核算周岁，生日面板可查看出生时长与下次生日倒计时。","面板精简为单行最近记录地点（仅本地展示，不注入 AI），附发包自检、本地试查与带校验回滚的备份导入导出。","GitHub 扩展首次发布。发现新版时，点击版本号旁的「更新」查看日志，确认后安装，刷新后启用。点击版本号可手动检查或关闭自动检查。"]}]}; // @release
   const APP_VER = 'v'+RELEASE.version;
   const APP_AUTHOR = '春山宴';
   const APP_DC = '宴邀春山';
@@ -2482,7 +2482,7 @@
     try {
       const batch=[[NS+'ui',JSON.stringify(STORE.settings)]];
       if (state && state.ids.key === idsFor()?.key) {
-        const { manual, anniversaries, anniversaryOn, sceneProofs, edits, anchors, locOverride, disabled, trackLocation, selected, bookEntries, autoBook, archived, verifySource, mutedTags, pick } = state;
+        const { manual, anniversaries, anniversaryOn, sceneProofs, edits, anchors, locOverride, disabled, trackLocation, selected, bookEntries, autoBook, archived, verifySource, mutedTags, pick, holidaySets, holidayMute, holidayNotified } = state;
         const chatPick = Array.isArray(pick) ? pick.filter(isChatPick) : [];
         const charPick = Array.isArray(pick) ? [...new Set(pick.filter(isCharPick))] : [];
         const listAnniv = Array.isArray(anniversaries) ? anniversaries : [];
@@ -2494,7 +2494,7 @@
             annivMarks[e.id] = { ...(e.notified ? { notified: e.notified } : {}), ...(e.notifiedLead ? { notifiedLead: e.notifiedLead } : {}) };
           }
         }
-        batch.push([state.ids.key, JSON.stringify({ manual, anniversaries: chatAnniv, annivMarks, anniversaryOn, sceneProofs, edits, anchors, locOverride, disabled, trackLocation, selected, bookEntries, autoBook, archived, verifySource, mutedTags, pick: chatPick })]);
+        batch.push([state.ids.key, JSON.stringify({ manual, anniversaries: chatAnniv, annivMarks, anniversaryOn, sceneProofs, edits, anchors, locOverride, disabled, trackLocation, selected, bookEntries, autoBook, archived, verifySource, mutedTags, pick: chatPick, holidaySets, holidayMute, holidayNotified })]);
         if (state.ids.charKey) batch.push([state.ids.charKey, JSON.stringify({ pick: charPick, anniversaries: charAnniv })]);
       }
       writeBatch(batch);
@@ -2550,6 +2550,11 @@
         verifySource: ['bbs','summary'].includes(v.verifySource) ? v.verifySource : (['bbs','summary'].includes(STORE.settings.defaultVerifySource) ? STORE.settings.defaultVerifySource : ''),
         mutedTags: Array.isArray(v.mutedTags) ? v.mutedTags.filter(customKey) : [],
         pick: [...new Set([...chatPick, ...charPick])],
+        holidaySets: (v.holidaySets && typeof v.holidaySets === 'object' && !Array.isArray(v.holidaySets))
+          ? { foreign: v.holidaySets.foreign !== false, traditional: v.holidaySets.traditional !== false, solar: v.holidaySets.solar !== false }
+          : { foreign: true, traditional: true, solar: true },
+        holidayMute: Array.isArray(v.holidayMute) ? v.holidayMute.filter(x => typeof x === 'string') : [],
+        holidayNotified: typeof v.holidayNotified === 'string' ? v.holidayNotified : '',
         books: [], local: [], prompt: [], seq: 0, dirty: true
       };
     }
@@ -3843,6 +3848,8 @@
     if(ageLine)parts.push(ageLine);
     const reminder=anniversaryHint(s,c,n,q,withPrev);
     if(reminder.text)parts.push(reminder.text);
+    const holRem=holidayHint(s,n);
+    if(holRem.text){ parts.push(holRem.text); reminder.holidayDay=holRem.holidayDay; }
     return { payload: parts.length ? tag + '\n' + parts.join('\n') : '', evidence, terms,reminder };
   }
 
@@ -5311,7 +5318,63 @@
         padding: 8px 16px; font-size: 12.5px; pointer-events: none;
         box-shadow: 0 6px 20px rgba(0,0,0,0.35);
       }
-    `;
+    
+      /* ==================== 日历与节日模块 ==================== */
+      .tc-sec-row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:12px 0 8px; }
+      .tc-sec-row .tc-section-label { margin:0; }
+      .tc-seg { display:inline-flex; padding:2px; border-radius:8px; background:var(--tc-inset-bg); border:1px solid var(--tc-border); gap:2px; }
+      .tc-seg-btn { border:0; background:transparent; color:var(--tc-muted); font-size:11.5px; padding:4px 10px; border-radius:6px; cursor:pointer; font-family:inherit; line-height:1.2; transition:background .15s,color .15s; }
+      .tc-seg-btn.active { background:var(--tc-tab-active-bg); color:var(--tc-tab-active-text); font-weight:600; }
+      .tc-clock-sub.tc-clickable { cursor:pointer; display:inline-flex; align-items:center; gap:4px; }
+      .tc-clock-sub.tc-clickable:hover { color:var(--tc-accent-text); }
+      .tc-cal-card { background:var(--tc-card-bg); border:1px solid var(--tc-border); border-radius:var(--tc-radius); padding:10px; }
+      .tc-cal-head { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px; }
+      .tc-cal-nav { display:flex; align-items:center; gap:4px; }
+      .tc-cal-title-btn { border:1px solid transparent; background:transparent; color:var(--tc-text); font-size:13.5px; font-weight:600; padding:3px 7px; border-radius:7px; cursor:pointer; font-family:inherit; }
+      .tc-cal-title-btn:hover { background:var(--tc-inset-bg); border-color:var(--tc-border); }
+      .tc-cal-arrow { border:1px solid var(--tc-border); background:var(--tc-inset-bg); color:var(--tc-text); width:26px; height:26px; border-radius:7px; cursor:pointer; font-size:13px; display:inline-flex; align-items:center; justify-content:center; padding:0; }
+      .tc-cal-arrow:hover { border-color:var(--tc-accent-border); color:var(--tc-accent-text); }
+      .tc-cal-banner { font-size:11.5px; color:var(--tc-accent-text); background:var(--tc-today-bg); border:1px solid var(--tc-today-border); border-radius:7px; padding:5px 8px; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:6px; }
+      .tc-cal-wk { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; margin-bottom:4px; text-align:center; font-size:11px; color:var(--tc-muted); }
+      .tc-cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; }
+      .tc-cal-cell { position:relative; min-height:46px; padding:4px 2px 3px; border-radius:8px; border:1px solid transparent; background:transparent; color:var(--tc-text); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:1px; font-family:inherit; transition:background .12s,border-color .12s; }
+      .tc-cal-cell:hover { background:var(--tc-inset-bg); border-color:var(--tc-border); }
+      .tc-cal-cell.other { opacity:.35; }
+      .tc-cal-cell.today { background:var(--tc-today-bg); border-color:var(--tc-today-border); }
+      .tc-cal-cell.selected { border-color:var(--tc-accent); box-shadow:0 0 0 1px var(--tc-accent-soft); }
+      .tc-cal-num { font-size:12.5px; font-weight:600; line-height:1.25; }
+      .tc-cal-cell.today .tc-cal-num { color:var(--tc-accent-text); }
+      .tc-cal-sub { font-size:9.5px; line-height:1.15; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--tc-muted); }
+      .tc-cal-sub.is-hol { color:var(--tc-accent-text); font-weight:500; }
+      .tc-cal-dots { display:flex; align-items:center; justify-content:center; gap:3px; min-height:6px; margin-top:1px; }
+      .tc-dot-anniv { width:5px; height:5px; border-radius:50%; background:var(--tc-accent); }
+      .tc-dot-ev { width:4px; height:4px; border-radius:50%; background:var(--tc-muted); opacity:.65; }
+      .tc-cal-detail { margin-top:10px; padding-top:10px; border-top:1px solid var(--tc-divider); }
+      .tc-cal-detail-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; }
+      .tc-cal-detail-list { display:flex; flex-direction:column; gap:5px; }
+      .tc-cal-tag-row { font-size:12px; padding:5px 8px; border-radius:7px; background:var(--tc-inset-bg); border:1px solid var(--tc-border); display:flex; align-items:center; justify-content:space-between; gap:6px; }
+      .tc-cal-legend { display:flex; align-items:center; gap:10px; font-size:10.5px; color:var(--tc-muted); margin-top:8px; flex-wrap:wrap; }
+      .tc-cal-legend span { display:inline-flex; align-items:center; gap:4px; }
+      /* 年视图 */
+      .tc-year-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+      @media (min-width: 440px) { .tc-year-grid { grid-template-columns:repeat(3,1fr); } }
+      .tc-ym-card { background:var(--tc-inset-bg); border:1px solid var(--tc-border); border-radius:8px; padding:6px; cursor:pointer; text-align:left; font-family:inherit; color:var(--tc-text); }
+      .tc-ym-card:hover { border-color:var(--tc-accent-border); }
+      .tc-ym-card.cur { border-color:var(--tc-today-border); background:var(--tc-today-bg); }
+      .tc-ym-title { font-size:11.5px; font-weight:600; margin-bottom:4px; display:flex; align-items:center; justify-content:space-between; }
+      .tc-ym-days { display:grid; grid-template-columns:repeat(7,1fr); gap:1px; text-align:center; font-size:9px; line-height:1.45; }
+      .tc-ym-d { position:relative; border-radius:3px; padding:1px 0; color:var(--tc-muted); }
+      .tc-ym-d.has-ev { color:var(--tc-text); font-weight:600; }
+      .tc-ym-d.has-anniv { color:var(--tc-accent-text); font-weight:700; }
+      .tc-ym-d.has-anniv::after { content:''; position:absolute; left:50%; bottom:0; width:3px; height:3px; margin-left:-1.5px; border-radius:50%; background:var(--tc-accent); }
+      .tc-ym-d.is-today { background:var(--tc-accent); color:var(--tc-accent-btn-text); font-weight:700; }
+      /* 节日设置弹窗 */
+      .tc-hol-group { border:1px solid var(--tc-border); border-radius:9px; padding:8px 10px; margin-bottom:8px; background:var(--tc-inset-bg); }
+      .tc-hol-group summary { cursor:pointer; font-size:12px; color:var(--tc-muted); margin-top:4px; user-select:none; }
+      .tc-hol-pills { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin-top:8px; }
+      .tc-hol-pill { border:1px solid var(--tc-border); background:var(--tc-card-bg); color:var(--tc-muted); font-size:11.5px; padding:5px 4px; border-radius:7px; cursor:pointer; text-align:center; font-family:inherit; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .tc-hol-pill.on { border-color:var(--tc-accent-border); background:var(--tc-accent-soft); color:var(--tc-accent-text); font-weight:600; }
+`;
     ui.appendChild(style);
   }
 
@@ -6210,7 +6273,7 @@
         <div>
           <span class="tc-label">${clockNote?'上次确认时间':'当前剧情时间'}${s.verifySource==='summary'&&clockFrom>=0?' · #'+clockFrom:''}</span>
           <strong class="tc-clock">${escapeHtml(mainTime)}</strong>
-          ${day ? '<div class="tc-clock-sub">' + escapeHtml(day) + '</div>' : ''}
+          ${day ? '<div class="tc-clock-sub tc-clickable" id="tc-jump-cal" title="点击打开日历">' + escapeHtml(day) + '</div>' : ''}
         </div>
         <div class="tc-mini-actions">${(!d || s.uncertain) ? '<button type="button" class="tc-btn" id="tc-quick-edit-now">编辑</button>' : ''}<button type="button" class="tc-btn" id="tc-search">试查</button></div>
       </div>
@@ -6231,7 +6294,13 @@
       </div></details>
     </section>
 
-    <div class="tc-section-label">时间脉络</div>
+    <div class="tc-sec-row">
+      <div class="tc-section-label">时间脉络</div>
+      <div class="tc-seg" role="tablist">
+        <button type="button" class="tc-seg-btn ${STORE.settings.timelineView !== 'calendar' ? 'active' : ''}" data-tview="list">脉络</button>
+        <button type="button" class="tc-seg-btn ${STORE.settings.timelineView === 'calendar' ? 'active' : ''}" data-tview="calendar">日历</button>
+      </div>
+    </div>
     <div id="tc-days"></div>
 
     <details class="tc-fold" ${s.manual.length ? '' : 'hidden'}><summary>手动记录 · ${s.manual.length}</summary><div id="tc-ev-list" style="margin-top:6px;"></div></details>
@@ -6338,7 +6407,30 @@
       body.querySelector('#tc-reports').append(box);
     }
 
-    dayList(target, s, d);
+    const renderTimelineArea = () => {
+      target.innerHTML = '';
+      if (STORE.settings.timelineView === 'calendar') renderCalendarView(target, s, d);
+      else dayList(target, s, d);
+    };
+    body.querySelectorAll('[data-tview]').forEach(btn => {
+      btn.onclick = () => {
+        STORE.settings.timelineView = btn.dataset.tview;
+        saveStore();
+        body.querySelectorAll('[data-tview]').forEach(x => x.classList.toggle('active', x.dataset.tview === STORE.settings.timelineView));
+        renderTimelineArea();
+      };
+    });
+    const jumpCal = body.querySelector('#tc-jump-cal');
+    if (jumpCal && d) {
+      jumpCal.onclick = () => {
+        STORE.settings.timelineView = 'calendar';
+        calState = { chatKey: s.ids.key, mode: 'month', y: d.y, m: d.m, sel: ymdKey(d.y, d.m, d.d) };
+        saveStore();
+        body.querySelectorAll('[data-tview]').forEach(x => x.classList.toggle('active', x.dataset.tview === 'calendar'));
+        renderTimelineArea();
+      };
+    }
+    renderTimelineArea();
 
     const list = body.querySelector('#tc-ev-list');
     let offset = 0;
@@ -7115,6 +7207,454 @@
     scored.sort((a,b)=>b.score-a.score);
     return scored.slice(0,5).map(x=>x.e);
   }
+
+  // ==================== 日历、农历与三套内置节日引擎 ====================
+  const HOLIDAY_GROUPS = [
+    { key: 'foreign', label: '外国节日', sub: '' },
+    { key: 'traditional', label: '传统节日', sub: '' },
+    { key: 'solar', label: '公历节日', sub: '按国内通行日期' }
+  ];
+  const HOLIDAY_DEFS = [
+    // 外国节日
+    { id: 'for_valentine', group: 'foreign', name: '情人节', short: '情人节', type: 'solar', m: 2, d: 14 },
+    { id: 'for_white', group: 'foreign', name: '白色情人节', short: '白情人', type: 'solar', m: 3, d: 14 },
+    { id: 'for_fool', group: 'foreign', name: '愚人节', short: '愚人节', type: 'solar', m: 4, d: 1 },
+    { id: 'for_easter', group: 'foreign', name: '复活节', short: '复活节', type: 'easter' },
+    { id: 'for_mother', group: 'foreign', name: '母亲节', short: '母亲节', type: 'nth', m: 5, wd: 0, n: 2 },
+    { id: 'for_father', group: 'foreign', name: '父亲节', short: '父亲节', type: 'nth', m: 6, wd: 0, n: 3 },
+    { id: 'for_halloween_eve', group: 'foreign', name: '万圣夜', short: '万圣夜', type: 'solar', m: 10, d: 31 },
+    { id: 'for_halloween', group: 'foreign', name: '万圣节', short: '万圣节', type: 'solar', m: 11, d: 1 },
+    { id: 'for_thanksgiving', group: 'foreign', name: '感恩节', short: '感恩节', type: 'nth', m: 11, wd: 4, n: 4 },
+    { id: 'for_xmas_eve', group: 'foreign', name: '平安夜', short: '平安夜', type: 'solar', m: 12, d: 24 },
+    { id: 'for_xmas', group: 'foreign', name: '圣诞节', short: '圣诞节', type: 'solar', m: 12, d: 25 },
+    { id: 'for_nye', group: 'foreign', name: '跨年夜', short: '跨年夜', type: 'solar', m: 12, d: 31 },
+    // 传统节日
+    { id: 'trad_xiaonian_n', group: 'traditional', name: '北方小年', short: '小年', type: 'lunar', m: 12, d: 23 },
+    { id: 'trad_xiaonian_s', group: 'traditional', name: '南方小年', short: '小年', type: 'lunar', m: 12, d: 24 },
+    { id: 'trad_chuxi', group: 'traditional', name: '除夕', short: '除夕', type: 'chuxi' },
+    { id: 'trad_spring', group: 'traditional', name: '春节', short: '春节', type: 'lunar', m: 1, d: 1 },
+    { id: 'trad_lantern', group: 'traditional', name: '元宵节', short: '元宵', type: 'lunar', m: 1, d: 15 },
+    { id: 'trad_dragon', group: 'traditional', name: '龙抬头', short: '龙抬头', type: 'lunar', m: 2, d: 2 },
+    { id: 'trad_shangsi', group: 'traditional', name: '上巳节', short: '上巳', type: 'lunar', m: 3, d: 3 },
+    { id: 'trad_qingming', group: 'traditional', name: '清明节', short: '清明', type: 'qingming' },
+    { id: 'trad_dragonboat', group: 'traditional', name: '端午节', short: '端午', type: 'lunar', m: 5, d: 5 },
+    { id: 'trad_qixi', group: 'traditional', name: '七夕节', short: '七夕', type: 'lunar', m: 7, d: 7 },
+    { id: 'trad_zhongyuan', group: 'traditional', name: '中元节', short: '中元', type: 'lunar', m: 7, d: 15 },
+    { id: 'trad_midautumn', group: 'traditional', name: '中秋节', short: '中秋', type: 'lunar', m: 8, d: 15 },
+    { id: 'trad_chongyang', group: 'traditional', name: '重阳节', short: '重阳', type: 'lunar', m: 9, d: 9 },
+    { id: 'trad_hanyi', group: 'traditional', name: '寒衣节', short: '寒衣', type: 'lunar', m: 10, d: 1 },
+    { id: 'trad_xiayuan', group: 'traditional', name: '下元节', short: '下元', type: 'lunar', m: 10, d: 15 },
+    { id: 'trad_dongzhi', group: 'traditional', name: '冬至', short: '冬至', type: 'dongzhi' },
+    { id: 'trad_laba', group: 'traditional', name: '腊八节', short: '腊八', type: 'lunar', m: 12, d: 8 },
+    // 公历节日（按国内通行日期）
+    { id: 'sol_newyear', group: 'solar', name: '元旦', short: '元旦', type: 'solar', m: 1, d: 1 },
+    { id: 'sol_women', group: 'solar', name: '妇女节', short: '妇女节', type: 'solar', m: 3, d: 8 },
+    { id: 'sol_arbor', group: 'solar', name: '植树节', short: '植树节', type: 'solar', m: 3, d: 12 },
+    { id: 'sol_labor', group: 'solar', name: '劳动节', short: '劳动节', type: 'solar', m: 5, d: 1 },
+    { id: 'sol_youth', group: 'solar', name: '青年节', short: '青年节', type: 'solar', m: 5, d: 4 },
+    { id: 'sol_children', group: 'solar', name: '儿童节', short: '儿童节', type: 'solar', m: 6, d: 1 },
+    { id: 'sol_party', group: 'solar', name: '建党节', short: '建党节', type: 'solar', m: 7, d: 1 },
+    { id: 'sol_army', group: 'solar', name: '建军节', short: '建军节', type: 'solar', m: 8, d: 1 },
+    { id: 'sol_teacher', group: 'solar', name: '教师节', short: '教师节', type: 'solar', m: 9, d: 10 },
+    { id: 'sol_national', group: 'solar', name: '国庆节', short: '国庆节', type: 'solar', m: 10, d: 1 }
+  ];
+
+  const LUNAR_MONTHS = ['', '正月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '冬月', '腊月'];
+  const LUNAR_DAYS = ['', '初一', '初二', '初三', '初四', '初五', '初六', '初七', '初八', '初九', '初十',
+    '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
+    '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'];
+  let lunarFmt = null;
+  try { lunarFmt = new Intl.DateTimeFormat('zh-CN-u-ca-chinese', { month: 'numeric', day: 'numeric', timeZone: 'UTC' }); } catch {}
+  const lunarCache = new Map();
+
+  function lunarOf(y, m, d) {
+    const key = y + '-' + m + '-' + d;
+    if (lunarCache.has(key)) return lunarCache.get(key);
+    let res = null;
+    if (lunarFmt && y >= 1900 && y <= 2199) {
+      try {
+        const parts = lunarFmt.formatToParts(new Date(Date.UTC(y, m - 1, d, 12)));
+        const mv = parts.find(p => p.type === 'month')?.value || '';
+        const dv = parts.find(p => p.type === 'day')?.value || '';
+        const isLeap = /闰|bis/i.test(mv);
+        const mn = parseInt(mv.replace(/[^\d]/g, ''), 10) || (mv.includes('正') ? 1 : mv.includes('冬') ? 11 : mv.includes('腊') ? 12 : 0);
+        const dn = parseInt(dv.replace(/[^\d]/g, ''), 10);
+        if (mn >= 1 && mn <= 12 && dn >= 1 && dn <= 30) {
+          const monthName = (isLeap ? '闰' : '') + LUNAR_MONTHS[mn];
+          const dayName = LUNAR_DAYS[dn] || String(dn);
+          res = { month: mn, day: dn, isLeap, monthName, dayName, shortLabel: dn === 1 ? monthName : dayName, fullLabel: monthName + dayName };
+        }
+      } catch {}
+    }
+    if (lunarCache.size > 4000) lunarCache.clear();
+    lunarCache.set(key, res);
+    return res;
+  }
+
+  function easterOf(y) {
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100;
+    const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const month = Math.floor((h + l - 7 * m + 114) / 31);
+    const day = ((h + l - 7 * m + 114) % 31) + 1;
+    return { m: month, d: day };
+  }
+
+  function qingmingDay(y) {
+    const yy = y % 100;
+    const c = y >= 2100 ? 4.1 : y >= 2000 ? 4.81 : 5.59;
+    return Math.floor(yy * 0.2422 + c) - Math.floor(yy / 4);
+  }
+
+  function dongzhiDay(y) {
+    const yy = y % 100;
+    const c = y >= 2100 ? 21.2 : y >= 2000 ? 21.94 : 22.60;
+    return Math.floor(yy * 0.2422 + c) - Math.floor(yy / 4);
+  }
+
+  function holidaysForDate(y, m, d, sets) {
+    if (!sets) return [];
+    const activeGroups = sets;
+    const list = [];
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    const wd = dt.getUTCDay();
+    const nth = Math.floor((d - 1) / 7) + 1;
+    const needLunar = !!activeGroups.traditional;
+    const lun = needLunar ? lunarOf(y, m, d) : null;
+    let isChuxi = false;
+    if (needLunar && lun && lun.month === 12 && !lun.isLeap && lun.day >= 29) {
+      const tom = new Date(Date.UTC(y, m - 1, d + 1));
+      const tl = lunarOf(tom.getUTCFullYear(), tom.getUTCMonth() + 1, tom.getUTCDate());
+      isChuxi = !!(tl && tl.month === 1 && tl.day === 1 && !tl.isLeap);
+    }
+    const easter = activeGroups.foreign ? easterOf(y) : null;
+    for (const h of HOLIDAY_DEFS) {
+      if (!activeGroups[h.group]) continue;
+      let hit = false;
+      if (h.type === 'solar') hit = (m === h.m && d === h.d);
+      else if (h.type === 'nth') hit = (m === h.m && wd === h.wd && nth === h.n);
+      else if (h.type === 'easter') hit = (m === easter.m && d === easter.d);
+      else if (h.type === 'qingming') hit = (m === 4 && d === qingmingDay(y));
+      else if (h.type === 'dongzhi') hit = (m === 12 && d === dongzhiDay(y));
+      else if (h.type === 'chuxi') hit = isChuxi;
+      else if (h.type === 'lunar') hit = !!(lun && !lun.isLeap && lun.month === h.m && lun.day === h.d);
+      if (hit) list.push(h);
+    }
+    return list;
+  }
+
+  function holidayHint(s, n) {
+    if (!s || !n || s.undated || s.uncertain || !recording(s) || STORE.settings.rewriteOnly) return {};
+    const sets = s.holidaySets || { foreign: true, traditional: true, solar: true };
+    if (!sets.foreign && !sets.traditional && !sets.solar) return {};
+    const todayNum = daynum(n), todayKey = calendar(n);
+    if (s.holidayNotified) {
+      const prev = parse(s.holidayNotified, null, true);
+      if (!prev || todayNum < daynum(prev)) { s.holidayNotified = ''; saveStore(); }
+    }
+    if (s.holidayNotified === todayKey) return {};
+    const muted = new Set(Array.isArray(s.holidayMute) ? s.holidayMute : []);
+    const hits = holidaysForDate(n.y, n.m, n.d, sets).filter(h => !muted.has(h.id));
+    if (!hits.length) return {};
+    return {
+      holidayDay: todayKey,
+      text: '【今日节日】今天是' + hits.map(h => h.name).join('、') + '（仅当天首次提醒，情境合适时自然提及，勿生硬照读）。'
+    };
+  }
+
+  let calState = { chatKey: '', mode: 'month', y: 0, m: 0, sel: '' };
+  function calPad2(n) { return String(n).padStart(2, '0'); }
+  function ymdKey(y, m, d) { return y + '-' + calPad2(m) + '-' + calPad2(d); }
+
+  function annivsOnDate(s, y, m, d) {
+    if (!s?.anniversaries?.length) return [];
+    const probe = { y, m, d, p: 3 };
+    const out = [];
+    for (const e of s.anniversaries) {
+      if (needsStartYear(e)) continue;
+      const info = dateInfo(e, probe);
+      if (info && !info.invalid && (info.due || info.active)) out.push({ e, info });
+    }
+    return out;
+  }
+
+  function openHolidayModal(s) {
+    const sets = s.holidaySets || (s.holidaySets = { foreign: true, traditional: true, solar: true });
+    const muteSet = new Set(Array.isArray(s.holidayMute) ? s.holidayMute : []);
+    const showLunar = STORE.settings.calShowLunar !== false;
+    const groupsHtml = HOLIDAY_GROUPS.map(g => {
+      const items = HOLIDAY_DEFS.filter(h => h.group === g.key);
+      const pills = items.map(h => {
+        const on = !muteSet.has(h.id);
+        return `<button type="button" class="tc-hol-pill ${on ? 'on' : ''}" data-hid="${h.id}" title="${escapeHtml(h.name)}">${escapeHtml(h.name)}</button>`;
+      }).join('');
+      return `<div class="tc-hol-group">
+        <label class="tc-toggle-row" style="margin:0;"><span><b>${escapeHtml(g.label)}</b>${g.sub ? ' <span class="tc-hint" style="display:inline;margin-left:4px;">' + escapeHtml(g.sub) + '</span>' : ''}</span><input type="checkbox" class="tc-hol-gcheck" data-gkey="${g.key}" ${sets[g.key] ? 'checked' : ''}></label>
+        <details><summary>单独设置提醒开关（取消勾选仍照旧在日历显示）</summary><div class="tc-hol-pills">${pills}</div></details>
+      </div>`;
+    }).join('');
+    openFormModal('日历与节日设置', `
+      <label class="tc-toggle-row" style="margin-bottom:10px;"><span>月历无节日时显示农历</span><input type="checkbox" id="tc-cal-lunar" ${showLunar ? 'checked' : ''}></label>
+      <div class="tc-hint" style="margin:0 0 8px;">总开关控制是否在日历中显示该套节日；展开后点亮的项目会在当天首次对话轻提醒 1 次，熄灭的项目仅在日历展示、不注入 AI。</div>
+      ${groupsHtml}
+    `, () => {
+      s.holidayMute = [...muteSet];
+      saveStore();
+      renderDrawer();
+    });
+    const box = ui.getElementById('tc-modal-box');
+    const lunarCk = box.querySelector('#tc-cal-lunar');
+    if (lunarCk) lunarCk.onchange = ev => { STORE.settings.calShowLunar = ev.target.checked; saveStore(); };
+    box.querySelectorAll('.tc-hol-gcheck').forEach(ck => {
+      ck.onchange = () => { sets[ck.dataset.gkey] = ck.checked; };
+    });
+    box.querySelectorAll('.tc-hol-pill').forEach(btn => {
+      btn.onclick = () => {
+        const id = btn.dataset.hid;
+        if (muteSet.has(id)) { muteSet.delete(id); btn.classList.add('on'); }
+        else { muteSet.add(id); btn.classList.remove('on'); }
+      };
+    });
+  }
+
+  function openQuickAddAnniv(s, dateStr) {
+    const save = () => { resetOutput(s); saveStore(); renderDrawer(); };
+    const now = parse(s.now);
+    const e = { title: '', names: '', keywords: '', relation: '', calc: 'both', date: dateStr || '', endDate: '', scope: 'chat', note: '', repeat: 'yearly', remindMode: 'day' };
+    const input = (k, label, placeholder, len) => `<label class="tc-label" for="tc-day-${k}">${label}</label><input id="tc-day-${k}" class="tc-input" maxlength="${len}" style="margin-bottom:10px" value="${escapeHtml(e[k] || '')}" placeholder="${placeholder}">`;
+    const select = (k, title, options) => `<label class="tc-label" for="tc-day-${k}">${title}</label><select id="tc-day-${k}" class="tc-input" style="margin-bottom:10px">${options.map(([v, t]) => '<option value="' + v + '" ' + (e[k] === v ? 'selected' : '') + '>' + t + '</option>').join('')}</select>`;
+    openFormModal('添加纪念日',
+      select('scope', '保存范围', [['chat', '仅当前聊天'], ['char', '当前角色卡通用（同卡新开聊天保留）']]) +
+      input('title', '事件', '生日、初见或自己命名', 36) +
+      `<label class="tc-toggle-row">包含玩家本人<input type="checkbox" id="tc-day-self"></label>` +
+      select('repeat', '重复方式', [['yearly', '每年'], ['interval', '每隔 N 天'], ['once', '仅一次']]) +
+      input('date', '起始日期 · 仅一次须填年月日', '2025-08-26 或 08-26', 18) +
+      input('endDate', '终止日期 · 选填，持续多天时填写', '留空按单日算', 18) +
+      `<div id="tc-day-interval" style="display:none">${input('days', '间隔天数', '填写正整数', 7)}</div>` +
+      input('names', '涉及人物 · 仅玩家本人时可留空', '姓名/昵称', 120) +
+      select('remindMode', '主动提醒', [['day', '仅当天提醒'], ['lead', '提前 1–3 天预告 + 当天提醒'], ['off', '关闭（仅话题触发）']]) +
+      `<label class="tc-toggle-row">按生日计算周岁<input type="checkbox" id="tc-day-birth"></label>` +
+      input('note', '本地备注 · 不注入', '可留空', 250), form => {
+        const field = k => form.querySelector('#tc-day-' + k);
+        const value = k => field(k).value.trim();
+        const repeat = field('repeat').value || 'yearly', days = repeat === 'interval' ? Number(value('days')) : 0;
+        const scope = field('scope').value === 'char' ? 'char' : 'chat';
+        const self = !!field('self').checked;
+        const title = value('title'), date = value('date'), endDateRaw = value('endDate'), names = value('names');
+        const birth = repeat === 'yearly' && !!field('birth').checked;
+        const remindMode = field('remindMode').value || 'off';
+        if (repeat === 'interval' && (!/^[0-9]+$/.test(value('days')) || !Number.isSafeInteger(days) || days <= 0)) { showToast('间隔天数请填写正整数'); return false; }
+        const pd = parseAnnivDate(date, birth);
+        if (!title || (!self && !datePeople({ names }).length)) { showToast('请填写事件与涉及人物'); return false; }
+        if (!pd) { showToast('请填写有效日期'); return false; }
+        if (repeat === 'once' && (pd.md || pd.p !== 3)) { showToast('仅一次需完整起始日期'); return false; }
+        let endDate = '';
+        if (endDateRaw) {
+          const ed = parseAnnivDate(endDateRaw, false);
+          if (!ed) { showToast('终止日期格式无效'); return false; }
+          endDate = ed.norm;
+        }
+        s.anniversaryOn = true;
+        s.anniversaries.push({
+          id: uid(), title, scope, repeat, days, self, localOnly: false, date: pd.norm, endDate, names,
+          keywords: '', relation: '', calc: repeat === 'once' ? 'elapsed' : pd.md && repeat === 'yearly' ? 'next' : 'both',
+          note: value('note'), birth, remind: remindMode !== 'off', remindMode
+        });
+        save();
+        showToast('已添加纪念日：' + title);
+      });
+    const box = ui.getElementById('tc-modal-box');
+    const repEl = box.querySelector('#tc-day-repeat');
+    const intEl = box.querySelector('#tc-day-interval');
+    const birthEl = box.querySelector('#tc-day-birth');
+    if (repEl) repEl.onchange = () => {
+      intEl.style.display = repEl.value === 'interval' ? 'block' : 'none';
+      birthEl.disabled = repEl.value !== 'yearly';
+      if (birthEl.disabled) birthEl.checked = false;
+    };
+    const titleEl = box.querySelector('#tc-day-title');
+    if (titleEl) titleEl.onchange = ev => { if (!birthEl.disabled) birthEl.checked = /生日|生辰|birthday|생일/i.test(ev.target.value); };
+  }
+
+  function renderCalendarView(container, s, d) {
+    const todayKey = d ? ymdKey(d.y, d.m, d.d) : '';
+    const refY = d ? d.y : new Date().getFullYear();
+    const refM = d ? d.m : (new Date().getMonth() + 1);
+    if (calState.chatKey !== s.ids.key || !calState.y) {
+      calState = { chatKey: s.ids.key, mode: 'month', y: refY, m: refM, sel: todayKey || ymdKey(refY, refM, 1) };
+    }
+    const sets = s.holidaySets || { foreign: true, traditional: true, solar: true };
+    const muteSet = new Set(Array.isArray(s.holidayMute) ? s.holidayMute : []);
+    const showLunar = STORE.settings.calShowLunar !== false;
+    const dayMap = new Map();
+    for (const rec of (s.days || [])) dayMap.set(rec.date, rec);
+
+    const card = doc.createElement('div');
+    card.className = 'tc-cal-card';
+
+    if (calState.mode === 'year') {
+      const y = calState.y;
+      card.innerHTML = `<div class="tc-cal-head">
+        <div class="tc-cal-nav">
+          <button type="button" class="tc-cal-arrow" id="tc-cy-prev" aria-label="上一年">‹</button>
+          <span class="tc-cal-title-btn" style="cursor:default;">${y}年</span>
+          <button type="button" class="tc-cal-arrow" id="tc-cy-next" aria-label="下一年">›</button>
+        </div>
+        <div class="tc-mini-actions">
+          <button type="button" class="tc-icon-btn" id="tc-cy-back">回月历</button>
+          <button type="button" class="tc-icon-btn" id="tc-cal-hol">节日</button>
+        </div>
+      </div><div class="tc-year-grid" id="tc-year-grid"></div>`;
+      const yg = card.querySelector('#tc-year-grid');
+      for (let m = 1; m <= 12; m++) {
+        const mc = doc.createElement('button');
+        mc.type = 'button';
+        mc.className = 'tc-ym-card' + (d && d.y === y && d.m === m ? ' cur' : '');
+        const firstWd = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+        const total = new Date(Date.UTC(y, m, 0)).getUTCDate();
+        let cells = '';
+        for (let k = 0; k < firstWd; k++) cells += '<span class="tc-ym-d"></span>';
+        for (let day = 1; day <= total; day++) {
+          const k = ymdKey(y, m, day);
+          const isT = k === todayKey;
+          const hasA = annivsOnDate(s, y, m, day).length > 0;
+          const hasE = dayMap.has(k);
+          cells += `<span class="tc-ym-d${isT ? ' is-today' : ''}${hasA ? ' has-anniv' : ''}${hasE ? ' has-ev' : ''}">${day}</span>`;
+        }
+        mc.innerHTML = `<div class="tc-ym-title"><span>${m}月</span></div><div class="tc-ym-days">${cells}</div>`;
+        mc.onclick = () => { calState.mode = 'month'; calState.y = y; calState.m = m; calState.sel = (d && d.y === y && d.m === m) ? todayKey : ymdKey(y, m, 1); renderCalendarView(container, s, d); };
+        yg.appendChild(mc);
+      }
+      card.querySelector('#tc-cy-prev').onclick = () => { calState.y--; renderCalendarView(container, s, d); };
+      card.querySelector('#tc-cy-next').onclick = () => { calState.y++; renderCalendarView(container, s, d); };
+      card.querySelector('#tc-cy-back').onclick = () => { calState.mode = 'month'; renderCalendarView(container, s, d); };
+      card.querySelector('#tc-cal-hol').onclick = () => openHolidayModal(s);
+      container.innerHTML = '';
+      container.appendChild(card);
+      return;
+    }
+
+    const y = calState.y, m = calState.m;
+    const firstWd = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+    const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const prevMonthDays = new Date(Date.UTC(y, m - 1, 0)).getUTCDate();
+    const totalCells = Math.ceil((firstWd + daysInMonth) / 7) * 7;
+
+    let todayBannerHtml = '';
+    if (d) {
+      const tHols = holidaysForDate(d.y, d.m, d.d, sets).map(h => h.name);
+      const tAnnivs = annivsOnDate(s, d.y, d.m, d.d).map(x => x.e.title);
+      const tags = [...tAnnivs, ...tHols];
+      if (tags.length) {
+        todayBannerHtml = `<div class="tc-cal-banner"><span>今天 · ${escapeHtml(tags.join(' · '))}</span></div>`;
+      }
+    }
+
+    card.innerHTML = `<div class="tc-cal-head">
+      <div class="tc-cal-nav">
+        <button type="button" class="tc-cal-arrow" id="tc-cm-prev" aria-label="上个月">‹</button>
+        <button type="button" class="tc-cal-title-btn" id="tc-cm-year" title="切换到全年视图">${y}年${m}月 ▾</button>
+        <button type="button" class="tc-cal-arrow" id="tc-cm-next" aria-label="下个月">›</button>
+      </div>
+      <div class="tc-mini-actions">
+        ${d ? '<button type="button" class="tc-icon-btn" id="tc-cm-today">今天</button>' : ''}
+        <button type="button" class="tc-icon-btn" id="tc-cal-hol">节日</button>
+      </div>
+    </div>
+    ${todayBannerHtml}
+    <div class="tc-cal-wk"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+    <div class="tc-cal-grid" id="tc-cal-grid"></div>
+    <div class="tc-cal-legend">
+      <span><i class="tc-dot-anniv"></i>纪念日</span>
+      <span><i class="tc-dot-ev"></i>剧情记录</span>
+    </div>
+    <div class="tc-cal-detail" id="tc-cal-detail"></div>`;
+
+    const grid = card.querySelector('#tc-cal-grid');
+    for (let idx = 0; idx < totalCells; idx++) {
+      let cy = y, cm = m, cd = 1, isOther = false;
+      if (idx < firstWd) {
+        isOther = true;
+        cd = prevMonthDays - firstWd + idx + 1;
+        cm = m - 1; if (cm < 1) { cm = 12; cy = y - 1; }
+      } else if (idx >= firstWd + daysInMonth) {
+        isOther = true;
+        cd = idx - firstWd - daysInMonth + 1;
+        cm = m + 1; if (cm > 12) { cm = 1; cy = y + 1; }
+      } else {
+        cd = idx - firstWd + 1;
+      }
+      const key = ymdKey(cy, cm, cd);
+      const hols = holidaysForDate(cy, cm, cd, sets);
+      const annivs = annivsOnDate(s, cy, cm, cd);
+      const hasEv = dayMap.has(key);
+      const lun = (!hols.length && showLunar) ? lunarOf(cy, cm, cd) : null;
+      const subText = hols.length ? (hols[0].short + (hols.length > 1 ? '+' : '')) : (lun ? lun.shortLabel : '');
+
+      const btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tc-cal-cell' + (isOther ? ' other' : '') + (key === todayKey ? ' today' : '') + (key === calState.sel ? ' selected' : '');
+      btn.innerHTML = `<span class="tc-cal-num">${cd}</span>
+        <span class="tc-cal-sub${hols.length ? ' is-hol' : ''}">${escapeHtml(subText)}</span>
+        <span class="tc-cal-dots">${annivs.length ? '<i class="tc-dot-anniv"></i>' : ''}${hasEv ? '<i class="tc-dot-ev"></i>' : ''}</span>`;
+      btn.onclick = () => {
+        calState.sel = key;
+        if (isOther) { calState.y = cy; calState.m = cm; }
+        renderCalendarView(container, s, d);
+      };
+      grid.appendChild(btn);
+    }
+
+    // Selected day detail panel
+    const detail = card.querySelector('#tc-cal-detail');
+    const selParts = (calState.sel || todayKey || ymdKey(y, m, 1)).split('-').map(Number);
+    const [sy, sm, sd] = selParts;
+    const selKey = ymdKey(sy, sm, sd);
+    const selWd = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'][new Date(Date.UTC(sy, sm - 1, sd)).getUTCDay()];
+    const selLun = lunarOf(sy, sm, sd);
+    const selHols = holidaysForDate(sy, sm, sd, sets);
+    const selAnnivs = annivsOnDate(s, sy, sm, sd);
+    const selRec = dayMap.get(selKey);
+
+    let detailRows = '';
+    for (const h of selHols) {
+      const gLabel = HOLIDAY_GROUPS.find(g => g.key === h.group)?.label || '';
+      const muted = muteSet.has(h.id);
+      detailRows += `<div class="tc-cal-tag-row"><span><b>${escapeHtml(h.name)}</b> <span class="tc-hint" style="display:inline;">· ${escapeHtml(gLabel)}</span></span><span class="tc-badge">${muted ? '仅展示' : '当天提醒'}</span></div>`;
+    }
+    for (const { e, info } of selAnnivs) {
+      const who = [e.self ? '玩家本人' : '', e.names].filter(Boolean).join('、');
+      const sub = e.birth ? birthdayPanel(e, { y: sy, m: sm, d: sd, p: 3 }) || info.text : info.text;
+      detailRows += `<div class="tc-cal-tag-row"><div><b>${escapeHtml(e.title)}</b>${who ? ' · ' + escapeHtml(who) : ''}<div class="tc-hint" style="margin:2px 0 0;">${escapeHtml(sub)}${e.note ? ' · ' + escapeHtml(e.note) : ''}</div></div><span class="tc-badge">纪念日</span></div>`;
+    }
+    if (selRec) {
+      const times = [...selRec.times.values()].sort((a, b) => (a.minute ?? -1) - (b.minute ?? -1));
+      const tLabels = times.slice(0, 6).map(t => t.minute != null ? clockLabel(t.minute) : (t.phase || '当天')).join('、');
+      detailRows += `<div class="tc-cal-tag-row"><div><b>剧情记录</b> · ${times.length} 个时间点${tLabels ? '<div class="tc-hint" style="margin:2px 0 0;">' + escapeHtml(tLabels) + (times.length > 6 ? '…' : '') + '</div>' : ''}</div><span class="tc-badge">脉络</span></div>`;
+    }
+    if (!detailRows) {
+      detailRows = '<div class="tc-hint" style="margin:2px 0;">这一天暂无节日或记录。</div>';
+    }
+
+    detail.innerHTML = `<div class="tc-cal-detail-head">
+      <div><b>${sy}年${sm}月${sd}日 · ${selWd}</b>${selKey === todayKey ? ' <span class="tc-badge">今天</span>' : ''}${selLun ? '<div class="tc-hint" style="margin:2px 0 0;">农历 ' + escapeHtml(selLun.fullLabel) + '</div>' : ''}</div>
+      <button type="button" class="tc-icon-btn" id="tc-cal-add-anniv">＋ 设纪念日</button>
+    </div><div class="tc-cal-detail-list">${detailRows}</div>`;
+
+    card.querySelector('#tc-cal-add-anniv').onclick = () => openQuickAddAnniv(s, selKey);
+    card.querySelector('#tc-cm-prev').onclick = () => { calState.m--; if (calState.m < 1) { calState.m = 12; calState.y--; } renderCalendarView(container, s, d); };
+    card.querySelector('#tc-cm-next').onclick = () => { calState.m++; if (calState.m > 12) { calState.m = 1; calState.y++; } renderCalendarView(container, s, d); };
+    card.querySelector('#tc-cm-year').onclick = () => { calState.mode = 'year'; renderCalendarView(container, s, d); };
+    const tBtn = card.querySelector('#tc-cm-today');
+    if (tBtn && d) tBtn.onclick = () => { calState.y = d.y; calState.m = d.m; calState.sel = todayKey; renderCalendarView(container, s, d); };
+    card.querySelector('#tc-cal-hol').onclick = () => openHolidayModal(s);
+
+    container.innerHTML = '';
+    container.appendChild(card);
+  }
+
   function anniversaryHint(s,c,n,q,withPrev){
     if(!s.anniversaryOn||!s.anniversaries?.length||s.undated||s.uncertain||!n||!recording(s)||STORE.settings.rewriteOnly)return {};
     const visibleIdx=before=>{
@@ -7185,15 +7725,21 @@
   }
   function markReminder(c=context()){
     const a=lastPayloadCache?.reminder,m=c?.chat?.at(-1);
-    if((!a?.due?.length&&!a?.lead?.length)||!state?.anniversaryOn||!recording(state)||lastPayloadCache.cancelled||lastPayloadCache.key!==idsFor(c)?.key||state.ids.key!==lastPayloadCache.key)return;
+    const hasAnniv=!!(state?.anniversaryOn&&(a?.due?.length||a?.lead?.length));
+    const hasHol=!!a?.holidayDay;
+    if((!hasAnniv&&!hasHol)||!recording(state)||lastPayloadCache.cancelled||lastPayloadCache.key!==idsFor(c)?.key||state.ids.key!==lastPayloadCache.key)return;
     if(!m||m.is_user||m.is_system||m.hidden||m.is_hidden||m.extra?.is_hidden||!m.mes?.trim()||m.mes==='...'||c.chat.length<a.length||(c.chat.length===a.length&&m.mes===a.last))return;
-    const dueMap=new Map((a.due||[]).map(x=>[x.id,x.target]));
-    const leadMap=new Map((a.lead||[]).map(x=>[x.id,x.target]));
-    for(const e of state.anniversaries){
-      if(dueMap.has(e.id))e.notified=dueMap.get(e.id);
-      if(leadMap.has(e.id))e.notifiedLead=leadMap.get(e.id);
+    if(hasAnniv){
+      const dueMap=new Map((a.due||[]).map(x=>[x.id,x.target]));
+      const leadMap=new Map((a.lead||[]).map(x=>[x.id,x.target]));
+      for(const e of state.anniversaries){
+        if(dueMap.has(e.id))e.notified=dueMap.get(e.id);
+        if(leadMap.has(e.id))e.notifiedLead=leadMap.get(e.id);
+      }
+      a.due=[];a.lead=[];
     }
-    a.due=[];a.lead=[];saveStore();
+    if(hasHol){ state.holidayNotified=a.holidayDay; a.holidayDay=''; }
+    saveStore();
   }
   function renderPeopleTab(body, s, nowObj) {
     const active=s.anniversaryOn,now=parse(s.now);
