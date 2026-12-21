@@ -1,0 +1,11 @@
+{
+  "display_name": "时隙 · 全局通用版",
+  "loading_order": 190,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "author": "春山宴",
+  "version": "0.1.0",
+  "auto_update": false,
+  "homePage": "https://github.com/ChunShanYan007/ST-TimeCompass"
+}
