@@ -10,7 +10,7 @@
   }
 
   const APP_NAME = '时隙';
-  const RELEASE = {"id":"st-time-compass","version":"0.2.0","repository":"ChunShanYan007/ST-TimeCompass","history":[{"ver":"v0.2.0","date":"2026-12-22","items":["时间脉络新增「脉络 / 日历」原地切换，支持公历月历、全年 12 月年视图与自动闰年/跨年推算，点击日期可查看当天节日、纪念日与记录并快捷添加纪念日。","内置农历显示与三套节日分组（外国节日、传统节日、公历节日按国内通行日期），支持按组开关日历显示及单个节日独立控制是否参与当天首次对话提醒。"]},{"ver":"v0.1.1","date":"2026-12-21","items":["修复柏宝书时间源逐楼扫描漏读实际楼层的问题。","隐藏「当前聊天开关」中自动探测的聊天资料与附加字段勾选项。"]},{"ver":"v0.1.0","date":"2026-12-21","items":["支持消息摘要与柏宝书双时间源，新聊天自动沿用全局默认，旧聊天保留各自来源；新摘要缺日期时自动暂停相对天数推算。","发包前自动将历史摘要、柏宝书与世界书中的绝对日期换算为相对时间，支持跨日范围、跨年上下文顺延、空行分段承接，以及引号/书名号道具日期与明确出生日期保护。","支持多种消息摘要格式与本地试跑，可选随下一轮回复核对一次格式。切换预设时提示核对。","纪念日支持每年、每隔 N 天与仅一次，支持月日及起止区间、角色卡跨聊天共享；按剧情年份动态核算周岁，生日面板可查看出生时长与下次生日倒计时。","面板精简为单行最近记录地点（仅本地展示，不注入 AI），附发包自检、本地试查与带校验回滚的备份导入导出。","GitHub 扩展首次发布。发现新版时，点击版本号旁的「更新」查看日志，确认后安装，刷新后启用。点击版本号可手动检查或关闭自动检查。"]}]}; // @release
+  const RELEASE = {"id":"st-time-compass","version":"0.2.1","repository":"ChunShanYan007/ST-TimeCompass","history":[{"ver":"v0.2.1","date":"2026-12-22","items":["自动检查更新改为「5 分钟 / 30 分钟 / 关闭」三选一（默认 5 分钟），进酒馆启动时立即检测一次。","检查更新请求自动附带时间戳穿透 CDN 缓存，发版后可即时检测到新版并直接更新。"]},{"ver":"v0.2.0","date":"2026-12-22","items":["时间脉络新增「脉络 / 日历」原地切换，支持公历月历、全年 12 月年视图与自动闰年/跨年推算，点击日期可查看当天节日、纪念日与记录并快捷添加纪念日。","内置农历显示与三套节日分组（外国节日、传统节日、公历节日按国内通行日期），支持按组开关日历显示及单个节日独立控制是否参与当天首次对话提醒。"]},{"ver":"v0.1.1","date":"2026-12-21","items":["修复柏宝书时间源逐楼扫描漏读实际楼层的问题。","隐藏「当前聊天开关」中自动探测的聊天资料与附加字段勾选项。"]},{"ver":"v0.1.0","date":"2026-12-21","items":["支持消息摘要与柏宝书双时间源，新聊天自动沿用全局默认，旧聊天保留各自来源；新摘要缺日期时自动暂停相对天数推算。","发包前自动将历史摘要、柏宝书与世界书中的绝对日期换算为相对时间，支持跨日范围、跨年上下文顺延、空行分段承接，以及引号/书名号道具日期与明确出生日期保护。","支持多种消息摘要格式与本地试跑，可选随下一轮回复核对一次格式。切换预设时提示核对。","纪念日支持每年、每隔 N 天与仅一次，支持月日及起止区间、角色卡跨聊天共享；按剧情年份动态核算周岁，生日面板可查看出生时长与下次生日倒计时。","面板精简为单行最近记录地点（仅本地展示，不注入 AI），附发包自检、本地试查与带校验回滚的备份导入导出。","GitHub 扩展首次发布。发现新版时，点击版本号旁的「更新」查看日志，确认后安装，刷新后启用。点击版本号可手动检查或关闭自动检查。"]}]}; // @release
   const APP_VER = 'v'+RELEASE.version;
   const APP_AUTHOR = '春山宴';
   const APP_DC = '宴邀春山';
@@ -5413,7 +5413,13 @@
   const versionURL = /^[a-z0-9][a-z0-9-]{0,38}\/ST-TimeCompass$/i.test(channel)
     ? 'https://raw.githubusercontent.com/' + channel + '/main/version.json' : '';
   const checkKey = 'tc_release_v1:' + channel;
-  const pollPeriod = 30*60*1000;
+  function releasePollMinutes(){
+    const m=STORE.settings.checkInterval;
+    if(m===0||m===5||m===30)return m;
+    return STORE.settings.checkReleases===false?0:5;
+  }
+  const getPollPeriod=()=>releasePollMinutes()*60*1000;
+  let bootCheckPending=true;
   const versionPattern = /^(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/;
   function compareVersion(a,b){
     const x=a.split('.').map(Number), y=b.split('.').map(Number);
@@ -5577,7 +5583,14 @@
         <button type="button" class="tc-btn tc-check-now" ${running||installed||installing?'disabled':''}>检查更新</button>
         <a class="tc-btn" style="text-decoration:none" href="https://github.com/${channel}/blob/main/CHANGELOG.md" rel="noopener noreferrer" target="_blank">完整日志 ↗</a>
       </div>
-      <label class="tc-row"><span>自动检查新版（每 30 分钟）</span><input type="checkbox" class="tc-check-auto" ${STORE.settings.checkReleases===false?'':'checked'}></label>
+      <div class="tc-row" style="align-items:center;margin-top:6px;">
+        <span>自动检查新版</span>
+        <div class="tc-seg" role="group" aria-label="自动检查频率">
+          <button type="button" class="tc-seg-btn tc-check-int ${releasePollMinutes()===5?'active':''}" data-check-min="5">5分钟</button>
+          <button type="button" class="tc-seg-btn tc-check-int ${releasePollMinutes()===30?'active':''}" data-check-min="30">30分钟</button>
+          <button type="button" class="tc-seg-btn tc-check-int ${releasePollMinutes()===0?'active':''}" data-check-min="0">关闭</button>
+        </div>
+      </div>
       <div class="tc-hint">仅读取 GitHub 版本和日志，不上传聊天内容，不自动安装。</div>
     </section>`;
   }
@@ -5590,14 +5603,15 @@
       x.hidden=!(newer()||installed);x.disabled=!!running||installing;
       x.textContent=installed?'刷新':installing?'更新中…':'更新';
     }
-    for(const x of ui.querySelectorAll('.tc-check-auto'))x.checked=STORE.settings.checkReleases!==false;
+    const _rm=releasePollMinutes();for(const x of ui.querySelectorAll('.tc-check-int'))x.classList.toggle('active',Number(x.dataset.checkMin)===_rm);
     for(const x of ui.querySelectorAll('.tc-release-logs'))x.innerHTML=renderReleaseList();
   }
-  const allowAuto=()=>!!versionURL&&active&&STORE.settings.enabled!==false&&STORE.settings.checkReleases!==false;
+  const allowAuto=()=>!!versionURL&&active&&STORE.settings.enabled!==false&&releasePollMinutes()>0;
   function scheduleReleaseCheck(delay=4000){
     clearTimeout(checkTimer);
     if(!allowAuto()||running||installing||installed)return;
-    const wait=lastCheck>Date.now()?delay:Math.max(delay,lastCheck+pollPeriod-Date.now());
+    const period=getPollPeriod();
+    const wait=bootCheckPending?Math.min(delay,2500):(lastCheck>Date.now()?delay:Math.max(delay,lastCheck+period-Date.now()));
     checkTimer=setTimeout(()=>{if(allowAuto())void checkRelease(false);},wait);
   }
   function stopReleaseChecks(){
@@ -5608,12 +5622,16 @@
     if(!active||!versionURL||running||installing||installed||(!manual&&!allowAuto()))return;
     installNotice='';
     clearTimeout(checkTimer);
-    if(!manual && lastCheck<=Date.now() && Date.now()-lastCheck<pollPeriod){scheduleReleaseCheck();return;}
+    const forceBoot=bootCheckPending;
+    bootCheckPending=false;
+    const period=getPollPeriod();
+    if(!manual && !forceBoot && period>0 && lastCheck<=Date.now() && Date.now()-lastCheck<period){scheduleReleaseCheck();return;}
     const ctrl=new win.AbortController();
     running=ctrl;checkError=false;refreshReleaseUI();
     nextTimer=setTimeout(()=>ctrl.abort(),8000);
     try{
-      const res=await win.fetch(versionURL,{credentials:'omit',cache:'no-store',redirect:'error',
+      const bustURL=versionURL+(versionURL.includes('?')?'&':'?')+'t='+Date.now();
+      const res=await win.fetch(bustURL,{credentials:'omit',cache:'no-store',redirect:'error',
         referrerPolicy:'no-referrer',signal:ctrl.signal});
       if(!res.ok || Number(res.headers?.get('content-length'))>131072)throw Error();
       const text=await res.text();
@@ -5630,17 +5648,20 @@
     finally{
       if(running===ctrl){
         clearTimeout(nextTimer);running=null;
-        if(active){refreshReleaseUI();scheduleReleaseCheck(checkError?pollPeriod:4000);}
+        if(active){refreshReleaseUI();const _p=getPollPeriod();if(_p>0)scheduleReleaseCheck(checkError?_p:4000);}
       }
     }
   }
   function onReleaseClick(e){
     if(e.target?.closest?.('.tc-release-action')){confirmUpdate();return;}
     if(e.target?.closest?.('.tc-check-now'))void checkRelease(true);
-    if(e.target?.classList?.contains('tc-check-auto')){
-      STORE.settings.checkReleases=e.target.checked;
+    const intBtn=e.target?.closest?.('.tc-check-int');
+    if(intBtn){
+      const mins=Number(intBtn.dataset.checkMin);
+      STORE.settings.checkInterval=mins;
+      STORE.settings.checkReleases=mins>0;
       saveStore();
-      if(e.target.checked)scheduleReleaseCheck(300);
+      if(mins>0){bootCheckPending=true;scheduleReleaseCheck(300);}
       else stopReleaseChecks();
       refreshReleaseUI();
     }
