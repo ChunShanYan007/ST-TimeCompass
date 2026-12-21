@@ -10,7 +10,7 @@
   }
 
   const APP_NAME = '时隙';
-  const RELEASE = {"id":"st-time-compass","version":"0.2.1","repository":"ChunShanYan007/ST-TimeCompass","history":[{"ver":"v0.2.1","date":"2026-12-22","items":["自动检查更新改为「5 分钟 / 30 分钟 / 关闭」三选一（默认 5 分钟），进酒馆启动时立即检测一次。","检查更新请求自动附带时间戳穿透 CDN 缓存，发版后可即时检测到新版并直接更新。"]},{"ver":"v0.2.0","date":"2026-12-22","items":["时间脉络新增「脉络 / 日历」原地切换，支持公历月历、全年 12 月年视图与自动闰年/跨年推算，点击日期可查看当天节日、纪念日与记录并快捷添加纪念日。","内置农历显示与三套节日分组（外国节日、传统节日、公历节日按国内通行日期），支持按组开关日历显示及单个节日独立控制是否参与当天首次对话提醒。"]},{"ver":"v0.1.1","date":"2026-12-21","items":["修复柏宝书时间源逐楼扫描漏读实际楼层的问题。","隐藏「当前聊天开关」中自动探测的聊天资料与附加字段勾选项。"]},{"ver":"v0.1.0","date":"2026-12-21","items":["支持消息摘要与柏宝书双时间源，新聊天自动沿用全局默认，旧聊天保留各自来源；新摘要缺日期时自动暂停相对天数推算。","发包前自动将历史摘要、柏宝书与世界书中的绝对日期换算为相对时间，支持跨日范围、跨年上下文顺延、空行分段承接，以及引号/书名号道具日期与明确出生日期保护。","支持多种消息摘要格式与本地试跑，可选随下一轮回复核对一次格式。切换预设时提示核对。","纪念日支持每年、每隔 N 天与仅一次，支持月日及起止区间、角色卡跨聊天共享；按剧情年份动态核算周岁，生日面板可查看出生时长与下次生日倒计时。","面板精简为单行最近记录地点（仅本地展示，不注入 AI），附发包自检、本地试查与带校验回滚的备份导入导出。","GitHub 扩展首次发布。发现新版时，点击版本号旁的「更新」查看日志，确认后安装，刷新后启用。点击版本号可手动检查或关闭自动检查。"]}]}; // @release
+  const RELEASE = {"id":"st-time-compass","version":"0.2.2","repository":"ChunShanYan007/ST-TimeCompass","history":[{"ver":"v0.2.2","date":"2026-12-22","items":["新增「二十四节气」独立节日分组，支持任意年份精确排布，并与传统节日里的清明、冬至自动去重。","四套内置节日改为默认全部关闭；勾选哪套就在月历显示哪套，未勾选的日期自动按农历展示。"]},{"ver":"v0.2.1","date":"2026-12-22","items":["自动检查更新改为「5 分钟 / 30 分钟 / 关闭」三选一（默认 5 分钟），进酒馆启动时立即检测一次。","检查更新请求自动附带时间戳穿透 CDN 缓存，发版后可即时检测到新版并直接更新。"]},{"ver":"v0.2.0","date":"2026-12-22","items":["时间脉络新增「脉络 / 日历」原地切换，支持公历月历、全年 12 月年视图与自动闰年/跨年推算，点击日期可查看当天节日、纪念日与记录并快捷添加纪念日。","内置农历显示与三套节日分组（外国节日、传统节日、公历节日按国内通行日期），支持按组开关日历显示及单个节日独立控制是否参与当天首次对话提醒。"]},{"ver":"v0.1.1","date":"2026-12-21","items":["修复柏宝书时间源逐楼扫描漏读实际楼层的问题。","隐藏「当前聊天开关」中自动探测的聊天资料与附加字段勾选项。"]},{"ver":"v0.1.0","date":"2026-12-21","items":["支持消息摘要与柏宝书双时间源，新聊天自动沿用全局默认，旧聊天保留各自来源；新摘要缺日期时自动暂停相对天数推算。","发包前自动将历史摘要、柏宝书与世界书中的绝对日期换算为相对时间，支持跨日范围、跨年上下文顺延、空行分段承接，以及引号/书名号道具日期与明确出生日期保护。","支持多种消息摘要格式与本地试跑，可选随下一轮回复核对一次格式。切换预设时提示核对。","纪念日支持每年、每隔 N 天与仅一次，支持月日及起止区间、角色卡跨聊天共享；按剧情年份动态核算周岁，生日面板可查看出生时长与下次生日倒计时。","面板精简为单行最近记录地点（仅本地展示，不注入 AI），附发包自检、本地试查与带校验回滚的备份导入导出。","GitHub 扩展首次发布。发现新版时，点击版本号旁的「更新」查看日志，确认后安装，刷新后启用。点击版本号可手动检查或关闭自动检查。"]}]}; // @release
   const APP_VER = 'v'+RELEASE.version;
   const APP_AUTHOR = '春山宴';
   const APP_DC = '宴邀春山';
@@ -2551,8 +2551,8 @@
         mutedTags: Array.isArray(v.mutedTags) ? v.mutedTags.filter(customKey) : [],
         pick: [...new Set([...chatPick, ...charPick])],
         holidaySets: (v.holidaySets && typeof v.holidaySets === 'object' && !Array.isArray(v.holidaySets))
-          ? { foreign: v.holidaySets.foreign !== false, traditional: v.holidaySets.traditional !== false, solar: v.holidaySets.solar !== false }
-          : { foreign: true, traditional: true, solar: true },
+          ? { foreign: !!v.holidaySets.foreign, traditional: !!v.holidaySets.traditional, solar: !!v.holidaySets.solar, solarTerms: !!v.holidaySets.solarTerms }
+          : { foreign: false, traditional: false, solar: false, solarTerms: false },
         holidayMute: Array.isArray(v.holidayMute) ? v.holidayMute.filter(x => typeof x === 'string') : [],
         holidayNotified: typeof v.holidayNotified === 'string' ? v.holidayNotified : '',
         books: [], local: [], prompt: [], seq: 0, dirty: true
@@ -7233,7 +7233,8 @@
   const HOLIDAY_GROUPS = [
     { key: 'foreign', label: '外国节日', sub: '' },
     { key: 'traditional', label: '传统节日', sub: '' },
-    { key: 'solar', label: '公历节日', sub: '按国内通行日期' }
+    { key: 'solar', label: '公历节日', sub: '按国内通行日期' },
+    { key: 'solarTerms', label: '二十四节气', sub: '' }
   ];
   const HOLIDAY_DEFS = [
     // 外国节日
@@ -7277,7 +7278,32 @@
     { id: 'sol_party', group: 'solar', name: '建党节', short: '建党节', type: 'solar', m: 7, d: 1 },
     { id: 'sol_army', group: 'solar', name: '建军节', short: '建军节', type: 'solar', m: 8, d: 1 },
     { id: 'sol_teacher', group: 'solar', name: '教师节', short: '教师节', type: 'solar', m: 9, d: 10 },
-    { id: 'sol_national', group: 'solar', name: '国庆节', short: '国庆节', type: 'solar', m: 10, d: 1 }
+    { id: 'sol_national', group: 'solar', name: '国庆节', short: '国庆节', type: 'solar', m: 10, d: 1 },
+    // 二十四节气
+    { id: 'st_xiaohan', group: 'solarTerms', name: '小寒', short: '小寒', type: 'term', termIdx: 0 },
+    { id: 'st_dahan', group: 'solarTerms', name: '大寒', short: '大寒', type: 'term', termIdx: 1 },
+    { id: 'st_lichun', group: 'solarTerms', name: '立春', short: '立春', type: 'term', termIdx: 2 },
+    { id: 'st_yushui', group: 'solarTerms', name: '雨水', short: '雨水', type: 'term', termIdx: 3 },
+    { id: 'st_jingzhe', group: 'solarTerms', name: '惊蛰', short: '惊蛰', type: 'term', termIdx: 4 },
+    { id: 'st_chunfen', group: 'solarTerms', name: '春分', short: '春分', type: 'term', termIdx: 5 },
+    { id: 'st_qingming', group: 'solarTerms', name: '清明', short: '清明', type: 'term', termIdx: 6 },
+    { id: 'st_guyu', group: 'solarTerms', name: '谷雨', short: '谷雨', type: 'term', termIdx: 7 },
+    { id: 'st_lixia', group: 'solarTerms', name: '立夏', short: '立夏', type: 'term', termIdx: 8 },
+    { id: 'st_xiaoman', group: 'solarTerms', name: '小满', short: '小满', type: 'term', termIdx: 9 },
+    { id: 'st_mangzhong', group: 'solarTerms', name: '芒种', short: '芒种', type: 'term', termIdx: 10 },
+    { id: 'st_xiazhi', group: 'solarTerms', name: '夏至', short: '夏至', type: 'term', termIdx: 11 },
+    { id: 'st_xiaoshu', group: 'solarTerms', name: '小暑', short: '小暑', type: 'term', termIdx: 12 },
+    { id: 'st_dashu', group: 'solarTerms', name: '大暑', short: '大暑', type: 'term', termIdx: 13 },
+    { id: 'st_liqiu', group: 'solarTerms', name: '立秋', short: '立秋', type: 'term', termIdx: 14 },
+    { id: 'st_chushu', group: 'solarTerms', name: '处暑', short: '处暑', type: 'term', termIdx: 15 },
+    { id: 'st_bailu', group: 'solarTerms', name: '白露', short: '白露', type: 'term', termIdx: 16 },
+    { id: 'st_qiufen', group: 'solarTerms', name: '秋分', short: '秋分', type: 'term', termIdx: 17 },
+    { id: 'st_hanlu', group: 'solarTerms', name: '寒露', short: '寒露', type: 'term', termIdx: 18 },
+    { id: 'st_shuangjiang', group: 'solarTerms', name: '霜降', short: '霜降', type: 'term', termIdx: 19 },
+    { id: 'st_lidong', group: 'solarTerms', name: '立冬', short: '立冬', type: 'term', termIdx: 20 },
+    { id: 'st_xiaoxue', group: 'solarTerms', name: '小雪', short: '小雪', type: 'term', termIdx: 21 },
+    { id: 'st_daxue', group: 'solarTerms', name: '大雪', short: '大雪', type: 'term', termIdx: 22 },
+    { id: 'st_dongzhi', group: 'solarTerms', name: '冬至', short: '冬至', type: 'term', termIdx: 23 }
   ];
 
   const LUNAR_MONTHS = ['', '正月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '冬月', '腊月'];
@@ -7323,26 +7349,51 @@
     return { m: month, d: day };
   }
 
-  function qingmingDay(y) {
-    const yy = y % 100;
-    const c = y >= 2100 ? 4.1 : y >= 2000 ? 4.81 : 5.59;
-    return Math.floor(yy * 0.2422 + c) - Math.floor(yy / 4);
+  const solarTermCache = new Map();
+  function sunApparentLon(jd) {
+    const T = (jd - 2451545.0) / 36525.0;
+    const L0 = (280.46646 + T * (36000.76983 + 0.0003032 * T)) % 360;
+    const M = (357.52911 + T * (35999.05029 - 0.0001537 * T)) * Math.PI / 180;
+    const C = (1.914602 - T * (0.004817 + 0.000014 * T)) * Math.sin(M)
+      + (0.019993 - 0.000101 * T) * Math.sin(2 * M)
+      + 0.000289 * Math.sin(3 * M);
+    const omega = (125.04 - 1934.136 * T) * Math.PI / 180;
+    return ((L0 + C - 0.00569 - 0.00478 * Math.sin(omega)) % 360 + 360) % 360;
   }
 
-  function dongzhiDay(y) {
-    const yy = y % 100;
-    const c = y >= 2100 ? 21.2 : y >= 2000 ? 21.94 : 22.60;
-    return Math.floor(yy * 0.2422 + c) - Math.floor(yy / 4);
+  function solarTermsOfYear(y) {
+    if (solarTermCache.has(y)) return solarTermCache.get(y);
+    const arr = new Array(24);
+    for (let idx = 0; idx < 24; idx++) {
+      const target = (285 + idx * 15) % 360;
+      const approxM = Math.floor(idx / 2) + 1;
+      const approxD = (idx % 2 === 0) ? 6 : 21;
+      let jd = Date.UTC(y, approxM - 1, approxD, 0) / 86400000 + 2440587.5;
+      for (let k = 0; k < 5; k++) {
+        let diff = ((sunApparentLon(jd) - target + 540) % 360) - 180;
+        jd -= diff * 365.2422 / 360;
+        if (Math.abs(diff) < 1e-6) break;
+      }
+      const ms = Math.round((jd - 2440587.5) * 86400000) - 69000 + 8 * 3600000;
+      const dt = new Date(ms);
+      arr[idx] = { m: dt.getUTCMonth() + 1, d: dt.getUTCDate() };
+    }
+    if (solarTermCache.size > 120) solarTermCache.clear();
+    solarTermCache.set(y, arr);
+    return arr;
   }
 
   function holidaysForDate(y, m, d, sets) {
     if (!sets) return [];
     const activeGroups = sets;
+    if (!activeGroups.foreign && !activeGroups.traditional && !activeGroups.solar && !activeGroups.solarTerms) return [];
     const list = [];
     const dt = new Date(Date.UTC(y, m - 1, d));
     const wd = dt.getUTCDay();
     const nth = Math.floor((d - 1) / 7) + 1;
     const needLunar = !!activeGroups.traditional;
+    const needTerms = !!(activeGroups.traditional || activeGroups.solarTerms);
+    const terms = needTerms ? solarTermsOfYear(y) : null;
     const lun = needLunar ? lunarOf(y, m, d) : null;
     let isChuxi = false;
     if (needLunar && lun && lun.month === 12 && !lun.isLeap && lun.day >= 29) {
@@ -7351,14 +7402,20 @@
       isChuxi = !!(tl && tl.month === 1 && tl.day === 1 && !tl.isLeap);
     }
     const easter = activeGroups.foreign ? easterOf(y) : null;
+    const seenTradOverlap = new Set();
     for (const h of HOLIDAY_DEFS) {
       if (!activeGroups[h.group]) continue;
       let hit = false;
       if (h.type === 'solar') hit = (m === h.m && d === h.d);
       else if (h.type === 'nth') hit = (m === h.m && wd === h.wd && nth === h.n);
       else if (h.type === 'easter') hit = (m === easter.m && d === easter.d);
-      else if (h.type === 'qingming') hit = (m === 4 && d === qingmingDay(y));
-      else if (h.type === 'dongzhi') hit = (m === 12 && d === dongzhiDay(y));
+      else if (h.type === 'qingming') { hit = (m === terms[6].m && d === terms[6].d); if (hit) seenTradOverlap.add(6); }
+      else if (h.type === 'dongzhi') { hit = (m === terms[23].m && d === terms[23].d); if (hit) seenTradOverlap.add(23); }
+      else if (h.type === 'term') {
+        if (seenTradOverlap.has(h.termIdx)) continue;
+        const t = terms[h.termIdx];
+        hit = !!(t && m === t.m && d === t.d);
+      }
       else if (h.type === 'chuxi') hit = isChuxi;
       else if (h.type === 'lunar') hit = !!(lun && !lun.isLeap && lun.month === h.m && lun.day === h.d);
       if (hit) list.push(h);
@@ -7368,8 +7425,8 @@
 
   function holidayHint(s, n) {
     if (!s || !n || s.undated || s.uncertain || !recording(s) || STORE.settings.rewriteOnly) return {};
-    const sets = s.holidaySets || { foreign: true, traditional: true, solar: true };
-    if (!sets.foreign && !sets.traditional && !sets.solar) return {};
+    const sets = s.holidaySets || { foreign: false, traditional: false, solar: false, solarTerms: false };
+    if (!sets.foreign && !sets.traditional && !sets.solar && !sets.solarTerms) return {};
     const todayNum = daynum(n), todayKey = calendar(n);
     if (s.holidayNotified) {
       const prev = parse(s.holidayNotified, null, true);
@@ -7402,7 +7459,7 @@
   }
 
   function openHolidayModal(s) {
-    const sets = s.holidaySets || (s.holidaySets = { foreign: true, traditional: true, solar: true });
+    const sets = s.holidaySets || (s.holidaySets = { foreign: false, traditional: false, solar: false, solarTerms: false });
     const muteSet = new Set(Array.isArray(s.holidayMute) ? s.holidayMute : []);
     const showLunar = STORE.settings.calShowLunar !== false;
     const groupsHtml = HOLIDAY_GROUPS.map(g => {
@@ -7418,7 +7475,7 @@
     }).join('');
     openFormModal('日历与节日设置', `
       <label class="tc-toggle-row" style="margin-bottom:10px;"><span>月历无节日时显示农历</span><input type="checkbox" id="tc-cal-lunar" ${showLunar ? 'checked' : ''}></label>
-      <div class="tc-hint" style="margin:0 0 8px;">总开关控制是否在日历中显示该套节日；展开后点亮的项目会在当天首次对话轻提醒 1 次，熄灭的项目仅在日历展示、不注入 AI。</div>
+      <div class="tc-hint" style="margin:0 0 8px;">四套节日默认全关，勾选哪套才在日历上显示，未勾选的日期自动按农历展示；展开后点亮的项目会在当天首次对话轻提醒 1 次，熄灭的项目仅在日历展示、不注入 AI。</div>
       ${groupsHtml}
     `, () => {
       s.holidayMute = [...muteSet];
@@ -7506,7 +7563,7 @@
     if (calState.chatKey !== s.ids.key || !calState.y) {
       calState = { chatKey: s.ids.key, mode: 'month', y: refY, m: refM, sel: todayKey || ymdKey(refY, refM, 1) };
     }
-    const sets = s.holidaySets || { foreign: true, traditional: true, solar: true };
+    const sets = s.holidaySets || { foreign: false, traditional: false, solar: false, solarTerms: false };
     const muteSet = new Set(Array.isArray(s.holidayMute) ? s.holidayMute : []);
     const showLunar = STORE.settings.calShowLunar !== false;
     const dayMap = new Map();
