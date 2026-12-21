@@ -10,7 +10,7 @@
   }
 
   const APP_NAME = '时隙';
-  const RELEASE = {"id":"st-time-compass","version":"0.1.0","repository":"ChunShanYan007/ST-TimeCompass","history":[{"ver":"v0.1.0","date":"2026-12-21","items":["支持消息摘要与柏宝书双时间源，新聊天自动沿用全局默认，旧聊天保留各自来源；新摘要缺日期时自动暂停相对天数推算。","发包前自动将历史摘要、柏宝书与世界书中的绝对日期换算为相对时间，支持跨日范围、跨年上下文顺延、空行分段承接，以及引号/书名号道具日期与明确出生日期保护。","支持多种消息摘要格式与本地试跑，可选随下一轮回复核对一次格式。切换预设时提示核对。","纪念日支持每年、每隔 N 天与仅一次，支持月日及起止区间、角色卡跨聊天共享；按剧情年份动态核算周岁，生日面板可查看出生时长与下次生日倒计时。","面板精简为单行最近记录地点（仅本地展示，不注入 AI），附发包自检、本地试查与带校验回滚的备份导入导出。","GitHub 扩展首次发布。发现新版时，点击版本号旁的「更新」查看日志，确认后安装，刷新后启用。点击版本号可手动检查或关闭自动检查。"]}]}; // @release
+  const RELEASE = {"id":"st-time-compass","version":"0.1.1","repository":"ChunShanYan007/ST-TimeCompass","history":[{"ver":"v0.1.1","date":"2026-12-21","items":["修复柏宝书时间源逐楼扫描漏读实际楼层的问题。","隐藏「当前聊天开关」中自动探测的聊天资料与附加字段勾选项。"]},{"ver":"v0.1.0","date":"2026-12-21","items":["支持消息摘要与柏宝书双时间源，新聊天自动沿用全局默认，旧聊天保留各自来源；新摘要缺日期时自动暂停相对天数推算。","发包前自动将历史摘要、柏宝书与世界书中的绝对日期换算为相对时间，支持跨日范围、跨年上下文顺延、空行分段承接，以及引号/书名号道具日期与明确出生日期保护。","支持多种消息摘要格式与本地试跑，可选随下一轮回复核对一次格式。切换预设时提示核对。","纪念日支持每年、每隔 N 天与仅一次，支持月日及起止区间、角色卡跨聊天共享；按剧情年份动态核算周岁，生日面板可查看出生时长与下次生日倒计时。","面板精简为单行最近记录地点（仅本地展示，不注入 AI），附发包自检、本地试查与带校验回滚的备份导入导出。","GitHub 扩展首次发布。发现新版时，点击版本号旁的「更新」查看日志，确认后安装，刷新后启用。点击版本号可手动检查或关闭自动检查。"]}]}; // @release
   const APP_VER = 'v'+RELEASE.version;
   const APP_AUTHOR = '春山宴';
   const APP_DC = '宴邀春山';
@@ -3024,18 +3024,31 @@
     if(!user&&!omit){
       if(wantBbs){
         const leaf=m.extra?.bbs_leaf;
-        if((singleLeaf(leaf)||leaf?.start&&leaf?.end&&leaf.kind!=="comp"&&!(leaf.level>0))&&!leaf.deleted&&!leaf.disabled&&leaf.isValid!==false&&(leaf.swipe==null||Number(leaf.swipe)===Number(m.swipe_id||0))){
+        if(leaf&&typeof leaf==='object'&&!leaf.deleted&&!leaf.disabled&&leaf.isValid!==false&&(leaf.swipe==null||Number(leaf.swipe)===Number(m.swipe_id||0))){
           memoryWalk(items,'bbs',leaf,prev);
-          if(items.length){
+          if(items.length&&(singleLeaf(leaf)||leaf?.start&&leaf?.end&&leaf.kind!=="comp"&&!(leaf.level>0))){
             const [a,b]=periodOf(leaf,prev);bbsNow=b||a;
           }
         }
-        if(!bbsNow&&/<bbs_start>/i.test(clean)){
-          const pair=clean.match(/<bbs_start>\s*([^<]{1,90})<\/bbs_start>[\s\S]*?<bbs_end>\s*([^<]{1,90})<\/bbs_end>/i);
-          if(pair&&clean.match(/<bbs_(?:start|end)>/gi)?.length===2){
-            const a=stamp(pair[1],prev,false),b=stamp(pair[2],a,false);
-            if(a&&b&&elapsed(a,b)!=null&&elapsed(a,b)>=0)bbsNow=b;
-          }
+        if(/<bbs_(?:start|end)>/i.test(clean)){
+          const sm=clean.match(/<bbs_start>\s*([^<]{1,90})<\/bbs_start>/i);
+          const em=clean.match(/<bbs_end>\s*([^<]{1,90})<\/bbs_end>/i);
+          const a=sm?stamp(sm[1],prev,false):null,b=em?stamp(em[1],a||prev,false):null;
+          const tags=clean.match(/<bbs_(?:start|end)>/gi)||[];
+          if(!bbsNow&&tags.length===2&&/^<bbs_start>$/i.test(tags[0])&&/^<bbs_end>$/i.test(tags[1])&&a&&b&&elapsed(a,b)!=null&&elapsed(a,b)>=0)bbsNow=b;
+          if(!items.some(item=>item.kind==='bbs')&&(a||b))anchor(items,'bbs',a||b,'',[],a&&b?b:null);
+        }
+        if(!items.some(item=>item.kind==='bbs')&&typeof win.STBaiBaiBook?.getFloor==='function'){
+          try{
+            const bf=win.STBaiBaiBook.getFloor(i);
+            if(bf&&typeof bf==='object'&&typeof bf.then!=='function'&&!bf.omitted&&bf.memory?.valid!==false&&(bf.chat?.id==null||String(bf.chat.id)===s.ids.chatId)){
+              const src=bf.leaf||bf.memory||bf;
+              memoryWalk(items,'bbs',src,prev);
+              if(!bbsNow&&items.some(item=>item.kind==='bbs')&&(singleLeaf(src)||src?.start&&src?.end&&src.kind!=="comp"&&!(src.level>0))){
+                const [a,b]=periodOf(src,prev);bbsNow=b||a;
+              }
+            }
+          }catch{}
         }
       }
       if(wantSum){
@@ -3076,7 +3089,7 @@
           }
         }
       }
-      if(s.pick.some(k=>k.startsWith('extra.')))readFields(s,m.extra,'extra',items,prev,false,hidden);
+      if(wantBbs||s.pick.some(k=>k.startsWith('extra.')))readFields(s,m.extra,'extra',items,prev,false,hidden);
       if(hidden)for(const item of items){item.fromHidden=true;item.rawSnippet='';item.keywords=[];item.place='';}
     }
     const point=hidden||omit||s.edits[id]?.hide?null:(manual||bbsNow||sumNow);
@@ -5337,7 +5350,7 @@
   const versionURL = /^[a-z0-9][a-z0-9-]{0,38}\/ST-TimeCompass$/i.test(channel)
     ? 'https://raw.githubusercontent.com/' + channel + '/main/version.json' : '';
   const checkKey = 'tc_release_v1:' + channel;
-  const pollPeriod = 60*60*1000;
+  const pollPeriod = 30*60*1000;
   const versionPattern = /^(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/;
   function compareVersion(a,b){
     const x=a.split('.').map(Number), y=b.split('.').map(Number);
@@ -5501,7 +5514,7 @@
         <button type="button" class="tc-btn tc-check-now" ${running||installed||installing?'disabled':''}>检查更新</button>
         <a class="tc-btn" style="text-decoration:none" href="https://github.com/${channel}/blob/main/CHANGELOG.md" rel="noopener noreferrer" target="_blank">完整日志 ↗</a>
       </div>
-      <label class="tc-row"><span>自动检查新版（每 1 小时）</span><input type="checkbox" class="tc-check-auto" ${STORE.settings.checkReleases===false?'':'checked'}></label>
+      <label class="tc-row"><span>自动检查新版（每 30 分钟）</span><input type="checkbox" class="tc-check-auto" ${STORE.settings.checkReleases===false?'':'checked'}></label>
       <div class="tc-hint">仅读取 GitHub 版本和日志，不上传聊天内容，不自动安装。</div>
     </section>`;
   }
@@ -6569,7 +6582,7 @@
     });
     bookPanel(body.querySelector('#tc-book-slot'), s, 'replace');
     const inlineBox = body.querySelector('#tc-inline-rules');
-    if (inlineBox && recording(s) && s.verifySource === 'summary') {
+    if (false && inlineBox && recording(s) && s.verifySource === 'summary') {
       const showKinds=['tag','meta','extra'];
       const names = { meta: '聊天资料', extra: '消息附加', tag: '消息摘要' };
       const allIds = [...new Set([...s.pick, ...discover(s)])].filter(id => showKinds.includes(id.split('.')[0]));

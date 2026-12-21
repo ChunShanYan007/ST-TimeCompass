@@ -1,8 +1,16 @@
 {
   "id": "st-time-compass",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "repository": "ChunShanYan007/ST-TimeCompass",
   "history": [
+    {
+      "ver": "v0.1.1",
+      "date": "2026-12-21",
+      "items": [
+        "修复柏宝书时间源逐楼扫描漏读实际楼层的问题。",
+        "隐藏「当前聊天开关」中自动探测的聊天资料与附加字段勾选项。"
+      ]
+    },
     {
       "ver": "v0.1.0",
       "date": "2026-12-21",
