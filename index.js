@@ -10,7 +10,7 @@
   }
 
   const APP_NAME = '时隙';
-  const RELEASE = {"id":"st-time-compass","version":"0.2.2","repository":"ChunShanYan007/ST-TimeCompass","history":[{"ver":"v0.2.2","date":"2026-12-22","items":["新增「二十四节气」独立节日分组，支持任意年份精确排布，并与传统节日里的清明、冬至自动去重。","四套内置节日改为默认全部关闭；勾选哪套就在月历显示哪套，未勾选的日期自动按农历展示。"]},{"ver":"v0.2.1","date":"2026-12-22","items":["自动检查更新改为「5 分钟 / 30 分钟 / 关闭」三选一（默认 5 分钟），进酒馆启动时立即检测一次。","检查更新请求自动附带时间戳穿透 CDN 缓存，发版后可即时检测到新版并直接更新。"]},{"ver":"v0.2.0","date":"2026-12-22","items":["时间脉络新增「脉络 / 日历」原地切换，支持公历月历、全年 12 月年视图与自动闰年/跨年推算，点击日期可查看当天节日、纪念日与记录并快捷添加纪念日。","内置农历显示与三套节日分组（外国节日、传统节日、公历节日按国内通行日期），支持按组开关日历显示及单个节日独立控制是否参与当天首次对话提醒。"]},{"ver":"v0.1.1","date":"2026-12-21","items":["修复柏宝书时间源逐楼扫描漏读实际楼层的问题。","隐藏「当前聊天开关」中自动探测的聊天资料与附加字段勾选项。"]},{"ver":"v0.1.0","date":"2026-12-21","items":["支持消息摘要与柏宝书双时间源，新聊天自动沿用全局默认，旧聊天保留各自来源；新摘要缺日期时自动暂停相对天数推算。","发包前自动将历史摘要、柏宝书与世界书中的绝对日期换算为相对时间，支持跨日范围、跨年上下文顺延、空行分段承接，以及引号/书名号道具日期与明确出生日期保护。","支持多种消息摘要格式与本地试跑，可选随下一轮回复核对一次格式。切换预设时提示核对。","纪念日支持每年、每隔 N 天与仅一次，支持月日及起止区间、角色卡跨聊天共享；按剧情年份动态核算周岁，生日面板可查看出生时长与下次生日倒计时。","面板精简为单行最近记录地点（仅本地展示，不注入 AI），附发包自检、本地试查与带校验回滚的备份导入导出。","GitHub 扩展首次发布。发现新版时，点击版本号旁的「更新」查看日志，确认后安装，刷新后启用。点击版本号可手动检查或关闭自动检查。"]}]}; // @release
+  const RELEASE = {"id":"st-time-compass","version":"0.2.3","repository":"ChunShanYan007/ST-TimeCompass","history":[{"ver":"v0.2.3","date":"2026-12-22","items":["修复日历与节日设置弹窗点「取消」仍改写开关的问题，并在保存时同步刷新发包缓存；修正弹窗提示文案与说明文档。","修复公元 1–99 年低年份架空纪年的月历与节气日期偏移，并将更新日志精简为仅展示当前与上一版记录。"]},{"ver":"v0.2.2","date":"2026-12-22","items":["新增「二十四节气」独立节日分组，支持任意年份精确排布，并与传统节日里的清明、冬至自动去重。","四套内置节日改为默认全部关闭；勾选哪套就在月历显示哪套，未勾选的日期自动按农历展示。"]},{"ver":"v0.2.1","date":"2026-12-22","items":["自动检查更新改为「5 分钟 / 30 分钟 / 关闭」三选一（默认 5 分钟），进酒馆启动时立即检测一次。","检查更新请求自动附带时间戳穿透 CDN 缓存，发版后可即时检测到新版并直接更新。"]},{"ver":"v0.2.0","date":"2026-12-22","items":["时间脉络新增「脉络 / 日历」原地切换，支持公历月历、全年 12 月年视图与自动闰年/跨年推算，点击日期可查看当天节日、纪念日与记录并快捷添加纪念日。","内置农历显示与三套节日分组（外国节日、传统节日、公历节日按国内通行日期），支持按组开关日历显示及单个节日独立控制是否参与当天首次对话提醒。"]},{"ver":"v0.1.1","date":"2026-12-21","items":["修复柏宝书时间源逐楼扫描漏读实际楼层的问题。","隐藏「当前聊天开关」中自动探测的聊天资料与附加字段勾选项。"]},{"ver":"v0.1.0","date":"2026-12-21","items":["支持消息摘要与柏宝书双时间源，新聊天自动沿用全局默认，旧聊天保留各自来源；新摘要缺日期时自动暂停相对天数推算。","发包前自动将历史摘要、柏宝书与世界书中的绝对日期换算为相对时间，支持跨日范围、跨年上下文顺延、空行分段承接，以及引号/书名号道具日期与明确出生日期保护。","支持多种消息摘要格式与本地试跑，可选随下一轮回复核对一次格式。切换预设时提示核对。","纪念日支持每年、每隔 N 天与仅一次，支持月日及起止区间、角色卡跨聊天共享；按剧情年份动态核算周岁，生日面板可查看出生时长与下次生日倒计时。","面板精简为单行最近记录地点（仅本地展示，不注入 AI），附发包自检、本地试查与带校验回滚的备份导入导出。","GitHub 扩展首次发布。发现新版时，点击版本号旁的「更新」查看日志，确认后安装，刷新后启用。点击版本号可手动检查或关闭自动检查。"]}]}; // @release
   const APP_VER = 'v'+RELEASE.version;
   const APP_AUTHOR = '春山宴';
   const APP_DC = '宴邀春山';
@@ -5668,7 +5668,7 @@
   }
 
   function renderReleaseList(entries=releaseList()){
-    return entries.map(entry => `
+    return entries.slice(0, 2).map(entry => `
       <div style="margin-bottom:10px;padding:9px 11px;border-radius:10px;border:1px solid var(--tc-border);background:var(--tc-surface-2,rgba(128,128,128,.05));">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;">
           <span class="tc-badge" style="margin:0;">${escapeHtml(entry.ver)}</span>
@@ -7314,13 +7314,20 @@
   try { lunarFmt = new Intl.DateTimeFormat('zh-CN-u-ca-chinese', { month: 'numeric', day: 'numeric', timeZone: 'UTC' }); } catch {}
   const lunarCache = new Map();
 
+  function utcDate(y, m, d, h = 0) {
+    const dt = new Date(0);
+    dt.setUTCFullYear(y, m - 1, d);
+    dt.setUTCHours(h, 0, 0, 0);
+    return dt;
+  }
+
   function lunarOf(y, m, d) {
     const key = y + '-' + m + '-' + d;
     if (lunarCache.has(key)) return lunarCache.get(key);
     let res = null;
     if (lunarFmt && y >= 1900 && y <= 2199) {
       try {
-        const parts = lunarFmt.formatToParts(new Date(Date.UTC(y, m - 1, d, 12)));
+        const parts = lunarFmt.formatToParts(utcDate(y, m, d, 12));
         const mv = parts.find(p => p.type === 'month')?.value || '';
         const dv = parts.find(p => p.type === 'day')?.value || '';
         const isLeap = /闰|bis/i.test(mv);
@@ -7368,7 +7375,7 @@
       const target = (285 + idx * 15) % 360;
       const approxM = Math.floor(idx / 2) + 1;
       const approxD = (idx % 2 === 0) ? 6 : 21;
-      let jd = Date.UTC(y, approxM - 1, approxD, 0) / 86400000 + 2440587.5;
+      let jd = utcDate(y, approxM, approxD, 0).getTime() / 86400000 + 2440587.5;
       for (let k = 0; k < 5; k++) {
         let diff = ((sunApparentLon(jd) - target + 540) % 360) - 180;
         jd -= diff * 365.2422 / 360;
@@ -7388,7 +7395,7 @@
     const activeGroups = sets;
     if (!activeGroups.foreign && !activeGroups.traditional && !activeGroups.solar && !activeGroups.solarTerms) return [];
     const list = [];
-    const dt = new Date(Date.UTC(y, m - 1, d));
+    const dt = utcDate(y, m, d);
     const wd = dt.getUTCDay();
     const nth = Math.floor((d - 1) / 7) + 1;
     const needLunar = !!activeGroups.traditional;
@@ -7397,7 +7404,7 @@
     const lun = needLunar ? lunarOf(y, m, d) : null;
     let isChuxi = false;
     if (needLunar && lun && lun.month === 12 && !lun.isLeap && lun.day >= 29) {
-      const tom = new Date(Date.UTC(y, m - 1, d + 1));
+      const tom = utcDate(y, m, d + 1);
       const tl = lunarOf(tom.getUTCFullYear(), tom.getUTCMonth() + 1, tom.getUTCDate());
       isChuxi = !!(tl && tl.month === 1 && tl.day === 1 && !tl.isLeap);
     }
@@ -7459,9 +7466,10 @@
   }
 
   function openHolidayModal(s) {
-    const sets = s.holidaySets || (s.holidaySets = { foreign: false, traditional: false, solar: false, solarTerms: false });
+    const cur = s.holidaySets || { foreign: false, traditional: false, solar: false, solarTerms: false };
+    const draftSets = { foreign: !!cur.foreign, traditional: !!cur.traditional, solar: !!cur.solar, solarTerms: !!cur.solarTerms };
     const muteSet = new Set(Array.isArray(s.holidayMute) ? s.holidayMute : []);
-    const showLunar = STORE.settings.calShowLunar !== false;
+    let draftLunar = STORE.settings.calShowLunar !== false;
     const groupsHtml = HOLIDAY_GROUPS.map(g => {
       const items = HOLIDAY_DEFS.filter(h => h.group === g.key);
       const pills = items.map(h => {
@@ -7469,24 +7477,27 @@
         return `<button type="button" class="tc-hol-pill ${on ? 'on' : ''}" data-hid="${h.id}" title="${escapeHtml(h.name)}">${escapeHtml(h.name)}</button>`;
       }).join('');
       return `<div class="tc-hol-group">
-        <label class="tc-toggle-row" style="margin:0;"><span><b>${escapeHtml(g.label)}</b>${g.sub ? ' <span class="tc-hint" style="display:inline;margin-left:4px;">' + escapeHtml(g.sub) + '</span>' : ''}</span><input type="checkbox" class="tc-hol-gcheck" data-gkey="${g.key}" ${sets[g.key] ? 'checked' : ''}></label>
-        <details><summary>单独设置提醒开关（取消勾选仍照旧在日历显示）</summary><div class="tc-hol-pills">${pills}</div></details>
+        <label class="tc-toggle-row" style="margin:0;"><span><b>${escapeHtml(g.label)}</b>${g.sub ? ' <span class="tc-hint" style="display:inline;margin-left:4px;">' + escapeHtml(g.sub) + '</span>' : ''}</span><input type="checkbox" class="tc-hol-gcheck" data-gkey="${g.key}" ${draftSets[g.key] ? 'checked' : ''}></label>
+        <details><summary>单独设置 AI 提醒（熄灭仅不提醒，不影响日历显示）</summary><div class="tc-hol-pills">${pills}</div></details>
       </div>`;
     }).join('');
     openFormModal('日历与节日设置', `
-      <label class="tc-toggle-row" style="margin-bottom:10px;"><span>月历无节日时显示农历</span><input type="checkbox" id="tc-cal-lunar" ${showLunar ? 'checked' : ''}></label>
-      <div class="tc-hint" style="margin:0 0 8px;">四套节日默认全关，勾选哪套才在日历上显示，未勾选的日期自动按农历展示；展开后点亮的项目会在当天首次对话轻提醒 1 次，熄灭的项目仅在日历展示、不注入 AI。</div>
+      <label class="tc-toggle-row" style="margin-bottom:10px;"><span>月历无节日时显示农历</span><input type="checkbox" id="tc-cal-lunar" ${draftLunar ? 'checked' : ''}></label>
+      <div class="tc-hint" style="margin:0 0 8px;">四套节日默认全关，勾选哪套才在日历上显示，其余日期自动按农历展示；展开后点亮的项目会在当天首次对话轻提醒 1 次，熄灭的项目仅在日历展示、不注入 AI。</div>
       ${groupsHtml}
     `, () => {
+      s.holidaySets = draftSets;
       s.holidayMute = [...muteSet];
+      STORE.settings.calShowLunar = draftLunar;
+      resetOutput(s);
       saveStore();
       renderDrawer();
     });
     const box = ui.getElementById('tc-modal-box');
     const lunarCk = box.querySelector('#tc-cal-lunar');
-    if (lunarCk) lunarCk.onchange = ev => { STORE.settings.calShowLunar = ev.target.checked; saveStore(); };
+    if (lunarCk) lunarCk.onchange = ev => { draftLunar = ev.target.checked; };
     box.querySelectorAll('.tc-hol-gcheck').forEach(ck => {
-      ck.onchange = () => { sets[ck.dataset.gkey] = ck.checked; };
+      ck.onchange = () => { draftSets[ck.dataset.gkey] = ck.checked; };
     });
     box.querySelectorAll('.tc-hol-pill').forEach(btn => {
       btn.onclick = () => {
@@ -7590,8 +7601,8 @@
         const mc = doc.createElement('button');
         mc.type = 'button';
         mc.className = 'tc-ym-card' + (d && d.y === y && d.m === m ? ' cur' : '');
-        const firstWd = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
-        const total = new Date(Date.UTC(y, m, 0)).getUTCDate();
+        const firstWd = (utcDate(y, m, 1).getUTCDay() + 6) % 7;
+        const total = utcDate(y, m + 1, 0).getUTCDate();
         let cells = '';
         for (let k = 0; k < firstWd; k++) cells += '<span class="tc-ym-d"></span>';
         for (let day = 1; day <= total; day++) {
@@ -7615,9 +7626,9 @@
     }
 
     const y = calState.y, m = calState.m;
-    const firstWd = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
-    const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
-    const prevMonthDays = new Date(Date.UTC(y, m - 1, 0)).getUTCDate();
+    const firstWd = (utcDate(y, m, 1).getUTCDay() + 6) % 7;
+    const daysInMonth = utcDate(y, m + 1, 0).getUTCDate();
+    const prevMonthDays = utcDate(y, m, 0).getUTCDate();
     const totalCells = Math.ceil((firstWd + daysInMonth) / 7) * 7;
 
     let todayBannerHtml = '';
@@ -7690,7 +7701,7 @@
     const selParts = (calState.sel || todayKey || ymdKey(y, m, 1)).split('-').map(Number);
     const [sy, sm, sd] = selParts;
     const selKey = ymdKey(sy, sm, sd);
-    const selWd = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'][new Date(Date.UTC(sy, sm - 1, sd)).getUTCDay()];
+    const selWd = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'][utcDate(sy, sm, sd).getUTCDay()];
     const selLun = lunarOf(sy, sm, sd);
     const selHols = holidaysForDate(sy, sm, sd, sets);
     const selAnnivs = annivsOnDate(s, sy, sm, sd);
