@@ -10,7 +10,7 @@
   }
 
   const APP_NAME = '时隙';
-  const RELEASE = {"id":"st-time-compass","version":"0.2.4","repository":"ChunShanYan007/ST-TimeCompass","history":[{"ver":"v0.2.4","date":"2026-12-22","items":["新增「自定义纪年（年号）」功能（位于「管理与重扫」），支持自定义年号前缀与中文数字年份（如 1→元年、7→七年），顶部时间、时间脉络、日历及发给 AI 的时间块同步生效。","自定义纪年默认按当前角色卡通用保存（同卡新开聊天自动沿用），也可切换为仅当前聊天单独覆盖；精简「管理与重扫」，移除 +15 分 / +1 小时 / +1 天快捷拨时按钮。"]},{"ver":"v0.2.3","date":"2026-12-22","items":["修复日历与节日设置弹窗点「取消」仍改写开关的问题，并在保存时同步刷新发包缓存；修正弹窗提示文案与说明文档。","修复公元 1–99 年低年份架空纪年的月历与节气日期偏移，并将更新日志精简为仅展示当前与上一版记录。"]},{"ver":"v0.2.2","date":"2026-12-22","items":["新增「二十四节气」独立节日分组，支持任意年份精确排布，并与传统节日里的清明、冬至自动去重。","四套内置节日改为默认全部关闭；勾选哪套就在月历显示哪套，未勾选的日期自动按农历展示。"]},{"ver":"v0.2.1","date":"2026-12-22","items":["自动检查更新改为「5 分钟 / 30 分钟 / 关闭」三选一（默认 5 分钟），进酒馆启动时立即检测一次。","检查更新请求自动附带时间戳穿透 CDN 缓存，发版后可即时检测到新版并直接更新。"]},{"ver":"v0.2.0","date":"2026-12-22","items":["时间脉络新增「脉络 / 日历」原地切换，支持公历月历、全年 12 月年视图与自动闰年/跨年推算，点击日期可查看当天节日、纪念日与记录并快捷添加纪念日。","内置农历显示与三套节日分组（外国节日、传统节日、公历节日按国内通行日期），支持按组开关日历显示及单个节日独立控制是否参与当天首次对话提醒。"]},{"ver":"v0.1.1","date":"2026-12-21","items":["修复柏宝书时间源逐楼扫描漏读实际楼层的问题。","隐藏「当前聊天开关」中自动探测的聊天资料与附加字段勾选项。"]},{"ver":"v0.1.0","date":"2026-12-21","items":["支持消息摘要与柏宝书双时间源，新聊天自动沿用全局默认，旧聊天保留各自来源；新摘要缺日期时自动暂停相对天数推算。","发包前自动将历史摘要、柏宝书与世界书中的绝对日期换算为相对时间，支持跨日范围、跨年上下文顺延、空行分段承接，以及引号/书名号道具日期与明确出生日期保护。","支持多种消息摘要格式与本地试跑，可选随下一轮回复核对一次格式。切换预设时提示核对。","纪念日支持每年、每隔 N 天与仅一次，支持月日及起止区间、角色卡跨聊天共享；按剧情年份动态核算周岁，生日面板可查看出生时长与下次生日倒计时。","面板精简为单行最近记录地点（仅本地展示，不注入 AI），附发包自检、本地试查与带校验回滚的备份导入导出。","GitHub 扩展首次发布。发现新版时，点击版本号旁的「更新」查看日志，确认后安装，刷新后启用。点击版本号可手动检查或关闭自动检查。"]}]}; // @release
+  const RELEASE = {"id":"st-time-compass","version":"0.2.5","repository":"ChunShanYan007/ST-TimeCompass","history":[{"ver":"v0.2.5","date":"2026-12-23","items":["新增 TauriTavern 历史滑动按需加载兼容，可补全读取全部历史楼层摘要（不影响标准酒馆使用）。"]},{"ver":"v0.2.4","date":"2026-12-22","items":["新增「自定义纪年（年号）」功能（位于「管理与重扫」），支持自定义年号前缀与中文数字年份（如 1→元年、7→七年），顶部时间、时间脉络、日历及发给 AI 的时间块同步生效。","自定义纪年默认按当前角色卡通用保存（同卡新开聊天自动沿用），也可切换为仅当前聊天单独覆盖；精简「管理与重扫」，移除 +15 分 / +1 小时 / +1 天快捷拨时按钮。"]},{"ver":"v0.2.3","date":"2026-12-22","items":["修复日历与节日设置弹窗点「取消」仍改写开关的问题，并在保存时同步刷新发包缓存；修正弹窗提示文案与说明文档。","修复公元 1–99 年低年份架空纪年的月历与节气日期偏移，并将更新日志精简为仅展示当前与上一版记录。"]},{"ver":"v0.2.2","date":"2026-12-22","items":["新增「二十四节气」独立节日分组，支持任意年份精确排布，并与传统节日里的清明、冬至自动去重。","四套内置节日改为默认全部关闭；勾选哪套就在月历显示哪套，未勾选的日期自动按农历展示。"]},{"ver":"v0.2.1","date":"2026-12-22","items":["自动检查更新改为「5 分钟 / 30 分钟 / 关闭」三选一（默认 5 分钟），进酒馆启动时立即检测一次。","检查更新请求自动附带时间戳穿透 CDN 缓存，发版后可即时检测到新版并直接更新。"]},{"ver":"v0.2.0","date":"2026-12-22","items":["时间脉络新增「脉络 / 日历」原地切换，支持公历月历、全年 12 月年视图与自动闰年/跨年推算，点击日期可查看当天节日、纪念日与记录并快捷添加纪念日。","内置农历显示与三套节日分组（外国节日、传统节日、公历节日按国内通行日期），支持按组开关日历显示及单个节日独立控制是否参与当天首次对话提醒。"]},{"ver":"v0.1.1","date":"2026-12-21","items":["修复柏宝书时间源逐楼扫描漏读实际楼层的问题。","隐藏「当前聊天开关」中自动探测的聊天资料与附加字段勾选项。"]},{"ver":"v0.1.0","date":"2026-12-21","items":["支持消息摘要与柏宝书双时间源，新聊天自动沿用全局默认，旧聊天保留各自来源；新摘要缺日期时自动暂停相对天数推算。","发包前自动将历史摘要、柏宝书与世界书中的绝对日期换算为相对时间，支持跨日范围、跨年上下文顺延、空行分段承接，以及引号/书名号道具日期与明确出生日期保护。","支持多种消息摘要格式与本地试跑，可选随下一轮回复核对一次格式。切换预设时提示核对。","纪念日支持每年、每隔 N 天与仅一次，支持月日及起止区间、角色卡跨聊天共享；按剧情年份动态核算周岁，生日面板可查看出生时长与下次生日倒计时。","面板精简为单行最近记录地点（仅本地展示，不注入 AI），附发包自检、本地试查与带校验回滚的备份导入导出。","GitHub 扩展首次发布。发现新版时，点击版本号旁的「更新」查看日志，确认后安装，刷新后启用。点击版本号可手动检查或关闭自动检查。"]}]}; // @release
   const APP_VER = 'v'+RELEASE.version;
   const APP_AUTHOR = '春山宴';
   const APP_DC = '宴邀春山';
@@ -2380,7 +2380,7 @@
       if(Object.values(learned).some(x=>x.length)||fields.timeColumn!=null||Array.isArray(obj.sceneQuotes)||Array.isArray(obj.picks)){
         // 模型只能选日期编号和描述结构，实际年月日、时刻必须从原楼同一位置重新读出。
         const runChecks=candProf=>job.probes.map((probe,i)=>{
-          const r=rows[probe.floor],m=c.chat[probe.floor],n=obj.picks?.[i];
+          const r=rows[probe.floor],m=chatMsgAt(state,c,probe.floor),n=obj.picks?.[i];
           if(!r||r.hidden||r.user||r.omit||!r.raw||r.id!==probe.id||!m||m.mes!==r.original||
              m.is_user||m.is_system||m.hidden||m.is_hidden||m.extra?.is_hidden||
              !Number.isInteger(n)||n<0||n>probe.points.length)return null;
@@ -2868,28 +2868,6 @@
     visit(root, []);
   }
 
-  function discover(s) {
-    const options = new Set([...s.pick,...s.mutedTags.map(k=>'tag.'+k)]), seen = new WeakSet();
-    let budget = 1600;
-    function scan(obj, prefix, path) {
-      if (!obj || typeof obj !== 'object' || seen.has(obj) || path.length >= 5 || --budget < 0 || options.size >= 64) return;
-      seen.add(obj);
-      for (const k of Object.keys(obj)) {
-        if (!customKey(k) || /^(?:eventLog|plotLog|storyLog|storyEvents|pastEvents|chronology|剧情记录|剧情日志|事件记录|事件表|历史事件|剧情表|大纲表|故事梗概)$/i.test(k) || memKey.test(k) || k === 'bbs_leaf' || /^(?:display_text|type|model|api|send_date|gen_id|bias|name|title|avatar|world_info|worldInfo|id|chatId|chat_id|version|integrity|timedWorldInfo|main_chat|quickReply|setList|extra|tainted|note_prompt|note_interval|note_depth|note_position|note_role|persona_description|regex_scripts|think_style|length_rule_cot|字数要求|顶栏规范|swipes|swipe_id|swipe_info|variables_meta)$/i.test(k)) continue;
-        const v = Object.getOwnPropertyDescriptor(obj, k)?.value;
-        if (!v || !['object', 'string'].includes(typeof v)) continue;
-        const keys = path.concat(k);
-        if (typeof v === 'string' && (v.length < 6 || !/(?:\d{4}|[〇零一二三四五六七八九]{4}年|月.{1,3}[日号])/.test(v))) continue;
-        if (Array.isArray(v) || typeof v === 'string' || (!path.length && !/^(?:variables|extensions?|plugins?|data|store|state|metadata)$/i.test(k))) options.add(fieldId(prefix, keys));
-        if (typeof v === 'object' && !Array.isArray(v)) scan(v, prefix, keys);
-        if (options.size >= 64) break;
-      }
-    }
-    const c = context();
-    scan(c?.chatMetadata || c?.chat_metadata, 'meta', []);
-    for (let i = (c?.chat?.length || 0) - 1; i >= 0 && budget > 0; i--) scan(c.chat[i]?.extra, 'extra', []);
-    return options;
-  }
 
 
   function backupPanel(body, s) {
@@ -2992,14 +2970,6 @@
     body.append(panel);
   }
 
-  function setTag(s,name,on) {
-    const k=name.toLowerCase();
-    s.pick=s.pick.filter(id=>id.toLowerCase()!=='tag.'+k && (!on||id.toLowerCase()!=='status.'+k));
-    s.mutedTags=s.mutedTags.filter(t=>t.toLowerCase()!==k);
-    if (on) s.pick.push('tag.'+name);
-    else if(customKey(name))s.mutedTags.push(name);
-    s.excludedTagRx=null;
-  }
 
   function excludedTagRx(s) {
     if(!s?.mutedTags?.some(customKey))return null;
@@ -3009,7 +2979,6 @@
 
   // 仅按剧情中的钟点和明确转场计算，不使用发送时间或对话轮数。
   const pastFrame = /回忆|回想|想起|梦见|梦里|闪回|倒叙|前情|新闻|报道|剧本|剧中|举例|假如|如果|假设|计划|打算|预计|预告|约好|预定|据说|听说|去年|那天|当年|曾经|从前|那时|记得|昨[天晚日夜]|前天|明[天晚日]|后天|[几一二三四五六七八九十百\d]+(?:天|周|个月|年)前|上周|上个月|上次|以前|之前|次日的安排/;
-  const displaced = /^(?:[【\[\s*#\-]*)(?:回忆|闪回|倒叙|梦境|新闻|剧本|前情回顾|过往片段|剧情回顾|假设|举例|预告|日程表|未来计划)(?:篇|片段)?(?:$|[\s:：|｜】\]，,])/;
   const freshWords = /刚才|刚刚|方才|才刚/;
   function elapsed(d,n) {
     return d?.time == null || n?.time == null ? null : (daynum(n)-daynum(d))*1440+n.time-d.time;
@@ -3475,6 +3444,87 @@
     } catch { return null; }
   }
 
+  function chatMsgAt(s, c, i) {
+    return c?.chat?.[i] || s?.ttCache?.get(i) || null;
+  }
+
+  function hydrateTTHistory(s, c) {
+    const api = win.__TAURITAVERN__?.api?.chat;
+    if (!api?.current?.handle || !s || !Array.isArray(c?.chat) || !c.chat.length) return Promise.resolve();
+    const sig = s.ids.key + ':' + c.chat.length;
+    if (s.ttLoading) return s.ttPromise || Promise.resolve();
+    if (s.ttHydratedKey === sig) return Promise.resolve();
+    let hasMissing = false;
+    for (let k = 0; k < c.chat.length; k++) {
+      if (c.chat[k] == null && !s.ttCache?.has(k)) { hasMissing = true; break; }
+    }
+    if (!hasMissing) { s.ttHydratedKey = sig; return Promise.resolve(); }
+    const stillHere = () => active && state === s && idsFor(context())?.key === s.ids.key;
+    s.ttLoading = true;
+    const job = (async () => {
+    try {
+      const handle = api.current.handle();
+      if (!handle?.history?.tail) return;
+      const cache = s.ttCache || (s.ttCache = new Map());
+      let added = 0;
+      const ingest = page => {
+        if (!page || !Array.isArray(page.messages) || typeof page.startIndex !== 'number') return;
+        const liveChat = context()?.chat || c.chat;
+        for (let k = 0; k < page.messages.length; k++) {
+          const absIdx = page.startIndex + k;
+          const m = page.messages[k];
+          if (!m || liveChat[absIdx] != null) continue;
+          const prev = cache.get(absIdx);
+          cache.set(absIdx, {
+            mes: m.mes,
+            is_user: !!m.is_user,
+            is_system: !!m.is_system,
+            hidden: !!m.hidden,
+            is_hidden: !!m.is_hidden,
+            name: m.name,
+            swipe_id: m.swipe_id,
+            send_date: m.send_date,
+            summary: m.summary,
+            extra: m.extra ? { is_hidden: m.extra.is_hidden, summary: m.extra.summary, bbs_leaf: m.extra.bbs_leaf, bbs_omit: m.extra.bbs_omit } : undefined
+          });
+          if (!prev || prev.mes !== m.mes || prev.swipe_id !== m.swipe_id || prev.send_date !== m.send_date) added++;
+        }
+      };
+      let page = await handle.history.tail({ limit: 100 });
+      if (!stillHere()) return;
+      ingest(page);
+      let guard = 0;
+      while (page?.hasMoreBefore && guard++ < 200) {
+        if (typeof handle.history.beforePages === 'function') {
+          const pages = await handle.history.beforePages(page, { limit: 100, pages: 5 });
+          if (!stillHere()) return;
+          if (!Array.isArray(pages) || !pages.length) break;
+          for (const p of pages) ingest(p);
+          const next = pages[pages.length - 1];
+          if (!next || next.startIndex >= page.startIndex) break;
+          page = next;
+        } else if (typeof handle.history.before === 'function') {
+          const next = await handle.history.before(page, { limit: 100 });
+          if (!stillHere()) return;
+          if (!next || next.startIndex >= page.startIndex) break;
+          ingest(next);
+          page = next;
+        } else break;
+      }
+      if (!stillHere()) return;
+      s.ttHydratedKey = sig;
+      if (added > 0) {
+        rows = []; s.ready = false; s.dirty = true;
+        reconcile();
+        paintIfOpen();
+      }
+    } catch {}
+    finally { s.ttLoading = false; if (s.ttPromise === job) s.ttPromise = null; }
+    })();
+    s.ttPromise = job;
+    return job;
+  }
+
   function reconcile(c = context(), limit = c?.chat?.length || 0, sliced=false) {
     const s=use(c);if(!s)return null;
     if(scanTimer!=null){clearTimeout(scanTimer);scanTimer=null;}
@@ -3513,7 +3563,7 @@
     const useBook=s.verifySource==='bbs';
     let i = 0;
     for (; i < Math.min(rows.length, limit); i++) {
-      const r = rows[i], m = c.chat[i];
+      const r = rows[i], m = chatMsgAt(s, c, i);
       if (s.checkLeaves && r.leaf && (r.leafStamp==null || r.leafStamp!==leafStamp(m?.extra?.bbs_leaf))) break;
       if ((!useBook && (r.extraSummary !== m?.extra?.summary || r.summary !== m?.summary)) || r.original !== m?.mes || r.swipe !== m?.swipe_id || r.name !== m?.name || r.user !== !!m?.is_user || r.system !== !!m?.is_system || r.stamp !== m?.send_date || r.extra !== m?.extra || (useBook && r.leaf !== m?.extra?.bbs_leaf) || r.omitted !== m?.extra?.bbs_omit || r.hidden !== !!(m?.is_system || m?.is_hidden || m?.hidden || m?.extra?.is_hidden)) break;
     }
@@ -3535,7 +3585,7 @@
         },0);
         return s;
       }
-      const m = c.chat[i] || {}, raw = m.mes;
+      const m = chatMsgAt(s, c, i) || {}, raw = m.mes;
       let visible = typeof raw === 'string' && raw !== '...' ? raw : '';
       if(typeof strip==='function' && (!m.is_user || m.is_system || m.hidden || m.is_hidden || m.extra?.is_hidden) && visible.includes('<')){
         for(const match of visible.matchAll(/<([\p{L}_][\p{L}\d_.:-]{0,62})(?=[\s/>])/gu))s.cutTags.add(match[1].toLowerCase());
@@ -3611,6 +3661,7 @@
 
     regroup(s);
     if (!s.loaded && !s.loading) void loadBooks(s);
+    void hydrateTTHistory(s, c);
     return s;
   }
 
@@ -6422,9 +6473,10 @@
     body.querySelector('#tc-edit-era').onclick = () => openEraModal(s, d);
     body.querySelector('#tc-add-ev').onclick = () => openEventEditor(null, s, d);
     body.querySelector('#tc-scan-merge').onclick = async () => {
-      resetOutput(s); resetBooks(s); s.historyIndex=null;
+      resetOutput(s); resetBooks(s); s.historyIndex=null; s.ttHydratedKey=''; s.ttCache=null;
       rows = []; s.ready = false; s.dirty = true; s.loaded = true;
       reconcile();
+      await hydrateTTHistory(s, context());
       await loadBooks(s, true);
       if (state === s) showToast('已检查 ' + rows.length + ' 条消息，合计 ' + s.days.length + ' 个日期');
     };
@@ -6708,7 +6760,6 @@
       <div class="tc-toggle-row">记录当前聊天时间<input id="tc-active" type="checkbox" ${hasSource(s)?'':'disabled'} ${timeOn ? 'checked' : ''}></div>
       <div class="tc-hint">只影响当前这一段聊天。取消勾选会暂停当前聊天的扫描、换算和提醒，不影响其他聊天。</div>
       <div class="tc-toggle-row tc-sub-toggle ${timeOn ? '' : 'is-off'}"><span class="tc-sub-label"><span class="tc-sub-dot"></span>在面板中显示地点（不注入提示词）</span><input id="tc-s-loc" type="checkbox" ${locOn ? 'checked' : ''} ${timeOn ? '' : 'disabled'}></div>
-      <div id="tc-inline-rules" style="margin-top:6px;"></div>
     </details>
 
     <details class="tc-card tc-fold-card" data-fold="rules" ${openFolds.has('rules') ? 'open' : ''}>
@@ -6743,25 +6794,6 @@
       el.ontoggle = () => { if (el.isConnected===false) return; if (el.open) openFolds.add(el.dataset.fold); else openFolds.delete(el.dataset.fold); };
     });
     bookPanel(body.querySelector('#tc-book-slot'), s, 'replace');
-    const inlineBox = body.querySelector('#tc-inline-rules');
-    if (false && inlineBox && recording(s) && s.verifySource === 'summary') {
-      const showKinds=['tag','meta','extra'];
-      const names = { meta: '聊天资料', extra: '消息附加', tag: '消息摘要' };
-      const allIds = [...new Set([...s.pick, ...discover(s)])].filter(id => showKinds.includes(id.split('.')[0]));
-      for (const id of allIds) {
-        const [p, ...keys] = id.split('.');
-        const row = doc.createElement('label'); row.className = 'tc-toggle-row';
-        const text = doc.createElement('span'); text.style.overflowWrap = 'anywhere'; text.textContent = (names[p] || p) + ' · ' + keys.join(' / ');
-        const check = doc.createElement('input'); check.type = 'checkbox'; check.checked = s.pick.includes(id);
-        check.onchange = () => {
-          if (id.startsWith('tag.')) setTag(s, id.slice(4), check.checked);
-
-          else if (check.checked) s.pick = [...new Set(s.pick.concat(id))]; else s.pick = s.pick.filter(x => x !== id);
-          resetOutput(s); saveStore(); rows = []; s.ready = false; s.dirty = true; reconcile(); renderDrawer();
-        };
-        row.append(text, check); inlineBox.append(row);
-      }
-    }
     backupPanel(body, s);
     const aboutCard = doc.createElement('details');
     aboutCard.className = 'tc-card tc-fold-card';
@@ -8104,6 +8136,7 @@
         state.memo=null;state.preview='';state.lastAudit=null;lastResult='';
         if(k==='MESSAGE_DELETED'||k==='MESSAGE_SWIPED'||k==='MESSAGE_SWIPE_DELETED'){
           state.checkLeaves=true;
+          if(k==='MESSAGE_DELETED'){ state.ttCache=null; state.ttHydratedKey=''; }
           if(lastPayloadCache&&!generation)lastPayloadCache.cancelled=true;
         }
       }

@@ -1,8 +1,15 @@
 {
   "id": "st-time-compass",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "repository": "ChunShanYan007/ST-TimeCompass",
   "history": [
+    {
+      "ver": "v0.2.5",
+      "date": "2026-12-23",
+      "items": [
+        "新增 TauriTavern 历史滑动按需加载兼容，可补全读取全部历史楼层摘要（不影响标准酒馆使用）。"
+      ]
+    },
     {
       "ver": "v0.2.4",
       "date": "2026-12-22",
