@@ -10,7 +10,7 @@
   }
 
   const APP_NAME = '时隙';
-  const RELEASE = {"id":"st-time-compass","version":"0.2.3","repository":"ChunShanYan007/ST-TimeCompass","history":[{"ver":"v0.2.3","date":"2026-12-22","items":["修复日历与节日设置弹窗点「取消」仍改写开关的问题，并在保存时同步刷新发包缓存；修正弹窗提示文案与说明文档。","修复公元 1–99 年低年份架空纪年的月历与节气日期偏移，并将更新日志精简为仅展示当前与上一版记录。"]},{"ver":"v0.2.2","date":"2026-12-22","items":["新增「二十四节气」独立节日分组，支持任意年份精确排布，并与传统节日里的清明、冬至自动去重。","四套内置节日改为默认全部关闭；勾选哪套就在月历显示哪套，未勾选的日期自动按农历展示。"]},{"ver":"v0.2.1","date":"2026-12-22","items":["自动检查更新改为「5 分钟 / 30 分钟 / 关闭」三选一（默认 5 分钟），进酒馆启动时立即检测一次。","检查更新请求自动附带时间戳穿透 CDN 缓存，发版后可即时检测到新版并直接更新。"]},{"ver":"v0.2.0","date":"2026-12-22","items":["时间脉络新增「脉络 / 日历」原地切换，支持公历月历、全年 12 月年视图与自动闰年/跨年推算，点击日期可查看当天节日、纪念日与记录并快捷添加纪念日。","内置农历显示与三套节日分组（外国节日、传统节日、公历节日按国内通行日期），支持按组开关日历显示及单个节日独立控制是否参与当天首次对话提醒。"]},{"ver":"v0.1.1","date":"2026-12-21","items":["修复柏宝书时间源逐楼扫描漏读实际楼层的问题。","隐藏「当前聊天开关」中自动探测的聊天资料与附加字段勾选项。"]},{"ver":"v0.1.0","date":"2026-12-21","items":["支持消息摘要与柏宝书双时间源，新聊天自动沿用全局默认，旧聊天保留各自来源；新摘要缺日期时自动暂停相对天数推算。","发包前自动将历史摘要、柏宝书与世界书中的绝对日期换算为相对时间，支持跨日范围、跨年上下文顺延、空行分段承接，以及引号/书名号道具日期与明确出生日期保护。","支持多种消息摘要格式与本地试跑，可选随下一轮回复核对一次格式。切换预设时提示核对。","纪念日支持每年、每隔 N 天与仅一次，支持月日及起止区间、角色卡跨聊天共享；按剧情年份动态核算周岁，生日面板可查看出生时长与下次生日倒计时。","面板精简为单行最近记录地点（仅本地展示，不注入 AI），附发包自检、本地试查与带校验回滚的备份导入导出。","GitHub 扩展首次发布。发现新版时，点击版本号旁的「更新」查看日志，确认后安装，刷新后启用。点击版本号可手动检查或关闭自动检查。"]}]}; // @release
+  const RELEASE = {"id":"st-time-compass","version":"0.2.4","repository":"ChunShanYan007/ST-TimeCompass","history":[{"ver":"v0.2.4","date":"2026-12-22","items":["新增「自定义纪年（年号）」功能（位于「管理与重扫」），支持自定义年号前缀与中文数字年份（如 1→元年、7→七年），顶部时间、时间脉络、日历及发给 AI 的时间块同步生效。","自定义纪年默认按当前角色卡通用保存（同卡新开聊天自动沿用），也可切换为仅当前聊天单独覆盖；精简「管理与重扫」，移除 +15 分 / +1 小时 / +1 天快捷拨时按钮。"]},{"ver":"v0.2.3","date":"2026-12-22","items":["修复日历与节日设置弹窗点「取消」仍改写开关的问题，并在保存时同步刷新发包缓存；修正弹窗提示文案与说明文档。","修复公元 1–99 年低年份架空纪年的月历与节气日期偏移，并将更新日志精简为仅展示当前与上一版记录。"]},{"ver":"v0.2.2","date":"2026-12-22","items":["新增「二十四节气」独立节日分组，支持任意年份精确排布，并与传统节日里的清明、冬至自动去重。","四套内置节日改为默认全部关闭；勾选哪套就在月历显示哪套，未勾选的日期自动按农历展示。"]},{"ver":"v0.2.1","date":"2026-12-22","items":["自动检查更新改为「5 分钟 / 30 分钟 / 关闭」三选一（默认 5 分钟），进酒馆启动时立即检测一次。","检查更新请求自动附带时间戳穿透 CDN 缓存，发版后可即时检测到新版并直接更新。"]},{"ver":"v0.2.0","date":"2026-12-22","items":["时间脉络新增「脉络 / 日历」原地切换，支持公历月历、全年 12 月年视图与自动闰年/跨年推算，点击日期可查看当天节日、纪念日与记录并快捷添加纪念日。","内置农历显示与三套节日分组（外国节日、传统节日、公历节日按国内通行日期），支持按组开关日历显示及单个节日独立控制是否参与当天首次对话提醒。"]},{"ver":"v0.1.1","date":"2026-12-21","items":["修复柏宝书时间源逐楼扫描漏读实际楼层的问题。","隐藏「当前聊天开关」中自动探测的聊天资料与附加字段勾选项。"]},{"ver":"v0.1.0","date":"2026-12-21","items":["支持消息摘要与柏宝书双时间源，新聊天自动沿用全局默认，旧聊天保留各自来源；新摘要缺日期时自动暂停相对天数推算。","发包前自动将历史摘要、柏宝书与世界书中的绝对日期换算为相对时间，支持跨日范围、跨年上下文顺延、空行分段承接，以及引号/书名号道具日期与明确出生日期保护。","支持多种消息摘要格式与本地试跑，可选随下一轮回复核对一次格式。切换预设时提示核对。","纪念日支持每年、每隔 N 天与仅一次，支持月日及起止区间、角色卡跨聊天共享；按剧情年份动态核算周岁，生日面板可查看出生时长与下次生日倒计时。","面板精简为单行最近记录地点（仅本地展示，不注入 AI），附发包自检、本地试查与带校验回滚的备份导入导出。","GitHub 扩展首次发布。发现新版时，点击版本号旁的「更新」查看日志，确认后安装，刷新后启用。点击版本号可手动检查或关闭自动检查。"]}]}; // @release
   const APP_VER = 'v'+RELEASE.version;
   const APP_AUTHOR = '春山宴';
   const APP_DC = '宴邀春山';
@@ -213,6 +213,64 @@
     const t = d.time != null ? clockLabel(d.time) : '';
     return [calendar(d, wd), p && t ? `${p} ${t}` : (p || t)].filter(Boolean).join(' ');
   };
+
+  function cleanEra(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    const prefix = String(raw.prefix || '').trim().slice(0, 16);
+    const cn = !!raw.cn;
+    return { prefix, cn };
+  }
+  function activeEra(s = state) {
+    if (!s) return null;
+    if (s.chatEra) return s.chatEra;
+    if (s.charEra) return s.charEra;
+    return null;
+  }
+  function numToCnYear(y, hasPrefix) {
+    const n = Math.trunc(Number(y));
+    if (!Number.isFinite(n) || n <= 0) return String(y) + '年';
+    const D = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+    if (n === 1 && hasPrefix) return '元年';
+    if (n < 10) return D[n] + '年';
+    if (n < 100) {
+      const t = Math.floor(n / 10), u = n % 10;
+      return (t === 1 ? '十' : D[t] + '十') + (u ? D[u] : '') + '年';
+    }
+    if (n < 1000) {
+      const h = Math.floor(n / 100), r = n % 100, t = Math.floor(r / 10), u = r % 10;
+      let out = D[h] + '百';
+      if (r === 0) return out + '年';
+      if (t === 0) return out + '零' + D[u] + '年';
+      return out + D[t] + '十' + (u ? D[u] : '') + '年';
+    }
+    return String(n).split('').map(ch => D[Number(ch)] ?? ch).join('') + '年';
+  }
+  function eraYearText(y, s = state) {
+    const era = activeEra(s);
+    if (!era || (!era.prefix && !era.cn)) return y + '年';
+    const yr = era.cn ? numToCnYear(y, !!era.prefix) : (y + '年');
+    return era.prefix + yr;
+  }
+  function eraDateText(d, s = state, wd = false) {
+    if (!d) return '';
+    const yr = eraYearText(d.y, s);
+    let base = yr;
+    if (d.p === 2) base = `${yr}${d.m}月`;
+    else if (d.p >= 3) base = `${yr}${d.m}月${d.d}日`;
+    if (wd && d.p >= 3) {
+      const w = dayWeekdayLabel(d);
+      if (w) base += ' ' + w;
+    }
+    return base;
+  }
+  function eraSoftDate(d, wd = false, s = state) {
+    if (!d) return '';
+    const era = activeEra(s);
+    if (!era || (!era.prefix && !era.cn)) return softDate(d, wd);
+    const p = phaseName(d);
+    const t = d.time != null ? clockLabel(d.time) : '';
+    return [eraDateText(d, s, wd), p && t ? `${p} ${t}` : (p || t)].filter(Boolean).join(' ');
+  }
 
   // ==================== 地点识别（Char 与 User 分别定位） ====================
   const placeTokens = /[亚欧]洲机场|国际机场|高速公路|地下停车场|停车场|火车站|地铁站|公交站|摄影棚|拍摄现场|演播厅|录影棚|录音室|录音棚|练习室|舞蹈室|排练室|办公室|工作室|休息室|化妆间|后台|舞台|片场|会场|会议室|图书馆|电影院|游乐园|植物园|动物园|水族馆|海洋馆|美术馆|博物馆|体育馆|体育场|咖啡馆|咖啡店|烤肉店|便利店|服装店|甜品店|火锅店|理发店|美容室|美容院|餐厅|餐馆|酒吧|饭店|酒店|民宿|食堂|超市|商场|书店|花店|公园|游泳池|海滩|海边|江边|河边|码头|车站|机场|医院|病房|诊所|学校|教室|校园|宿舍|公寓|别墅|家里|家中|客厅|卧室|主卧|厨房|浴室|阳台|天台|走廊|电梯|保姆车|出租车|网约车|公交车|轿车|地铁|列车|火车|飞机|车厢|公司|剧院|剧场|宫殿|王宫|皇宫|客栈|茶楼|酒楼|庭院|营地|山谷|森林|城堡|城门|战场|港口|船舱/gu;
@@ -2482,7 +2540,7 @@
     try {
       const batch=[[NS+'ui',JSON.stringify(STORE.settings)]];
       if (state && state.ids.key === idsFor()?.key) {
-        const { manual, anniversaries, anniversaryOn, sceneProofs, edits, anchors, locOverride, disabled, trackLocation, selected, bookEntries, autoBook, archived, verifySource, mutedTags, pick, holidaySets, holidayMute, holidayNotified } = state;
+        const { manual, anniversaries, anniversaryOn, sceneProofs, edits, anchors, locOverride, disabled, trackLocation, selected, bookEntries, autoBook, archived, verifySource, mutedTags, pick, holidaySets, holidayMute, holidayNotified, chatEra, charEra } = state;
         const chatPick = Array.isArray(pick) ? pick.filter(isChatPick) : [];
         const charPick = Array.isArray(pick) ? [...new Set(pick.filter(isCharPick))] : [];
         const listAnniv = Array.isArray(anniversaries) ? anniversaries : [];
@@ -2494,8 +2552,8 @@
             annivMarks[e.id] = { ...(e.notified ? { notified: e.notified } : {}), ...(e.notifiedLead ? { notifiedLead: e.notifiedLead } : {}) };
           }
         }
-        batch.push([state.ids.key, JSON.stringify({ manual, anniversaries: chatAnniv, annivMarks, anniversaryOn, sceneProofs, edits, anchors, locOverride, disabled, trackLocation, selected, bookEntries, autoBook, archived, verifySource, mutedTags, pick: chatPick, holidaySets, holidayMute, holidayNotified })]);
-        if (state.ids.charKey) batch.push([state.ids.charKey, JSON.stringify({ pick: charPick, anniversaries: charAnniv })]);
+        batch.push([state.ids.key, JSON.stringify({ manual, anniversaries: chatAnniv, annivMarks, anniversaryOn, sceneProofs, edits, anchors, locOverride, disabled, trackLocation, selected, bookEntries, autoBook, archived, verifySource, mutedTags, pick: chatPick, holidaySets, holidayMute, holidayNotified, chatEra: chatEra || null })]);
+        if (state.ids.charKey) batch.push([state.ids.charKey, JSON.stringify({ pick: charPick, anniversaries: charAnniv, era: charEra || null })]);
       }
       writeBatch(batch);
       failed = false;
@@ -2550,6 +2608,8 @@
         verifySource: ['bbs','summary'].includes(v.verifySource) ? v.verifySource : (['bbs','summary'].includes(STORE.settings.defaultVerifySource) ? STORE.settings.defaultVerifySource : ''),
         mutedTags: Array.isArray(v.mutedTags) ? v.mutedTags.filter(customKey) : [],
         pick: [...new Set([...chatPick, ...charPick])],
+        charEra: cv && cv.era ? cleanEra(cv.era) : null,
+        chatEra: v.chatEra ? cleanEra(v.chatEra) : null,
         holidaySets: (v.holidaySets && typeof v.holidaySets === 'object' && !Array.isArray(v.holidaySets))
           ? { foreign: !!v.holidaySets.foreign, traditional: !!v.holidaySets.traditional, solar: !!v.holidaySets.solar, solarTerms: !!v.holidaySets.solarTerms }
           : { foreign: false, traditional: false, solar: false, solarTerms: false },
@@ -3201,7 +3261,7 @@
           const when = panelTime(record, d);
           // 强制带完整年份 + 星期（现代自动算，古代/星际有抓到才写，没有则连点一起省略）
           const wdText = dayWeekdayLabel(record, a.wdLabel, a.fictional);
-          const dateText = record?.p === 3 ? `${record.y}年${record.m}月${record.d}日${wdText ? ' · ' + wdText : ''}` : a.date;
+          const dateText = record?.p === 3 ? `${eraYearText(record.y, s)}${record.m}月${record.d}日${wdText ? ' · ' + wdText : ''}` : a.date;
           item.innerHTML = `<button class="tc-day-head" type="button" aria-expanded="false" aria-label="${escapeHtml(dateText)} ${escapeHtml(when)}"><strong>${escapeHtml(dateText)}</strong><span class="tc-when">${escapeHtml(when)}</span></button>`;
           const head = item.querySelector('.tc-day-head');
           const content = doc.createElement('div'); content.className = 'tc-day-body'; content.hidden = true;
@@ -3563,13 +3623,6 @@
     const id = rows.findLast(r=>!r.hidden && !r.omit)?.id || 'start';
     s.anchors[id] = fmt(date); refresh();
   }
-  function shiftNow(by) {
-    const s = reconcile(), d = parse(s?.now);
-    if (!d) return showToast('请先设置剧情日期');
-    if (d.time == null && by !== 1440) return showToast('请先校准具体时分');
-    const t = (d.time || 0) + by;
-    adjust(s, { ...at(daynum(d) + Math.floor(t / 1440)), time: d.time == null && by === 1440 ? null : t % 1440 });
-  }
   function editEvent(s, e, patch) {
     if (e.auto) s.edits[e.id] = { ...s.edits[e.id], ...patch };
     else if (patch.hide) s.manual = s.manual.filter(a => a.id !== e.id);
@@ -3792,7 +3845,7 @@
       const srcLabel = e.fromHidden ? '隐藏楼层摘要' : sourceNames[e.kind] || '手动记录';
       const excerpt = e.fromHidden ? '仅核对时间' : (e.rawSnippet || e.note || e.search || '').replace(/\s+/g, ' ').slice(0, 56);
       evidence.push({
-        date: d.p === 3 ? `${d.y}年${d.m}月${d.d}日` : fmt(d),
+        date: d.p === 3 ? `${eraYearText(d.y, s)}${d.m}月${d.d}日` : fmt(d),
         when: panelTime(d, n),
         cue: topic,
         source: srcLabel,
@@ -3834,7 +3887,7 @@
         parts.push('日期待核。沿用明确的剧情转场，未确认前省略相对日期，不猜相隔天数。');
         return {payload:tag+'\n'+parts.join('\n'),evidence:[],terms:[]};
       }
-      parts.push((s.undated?'最近确认的剧情时间（新摘要日期未明，不推断其发生日） ':'剧情当前 ')+softDate(n,true)+'。续写、对白和回忆均以剧情时间为准，不按对话长短推移日期。');
+      parts.push((s.undated?'最近确认的剧情时间（新摘要日期未明，不推断其发生日） ':'剧情当前 ')+eraSoftDate(n,true,s)+'。续写、对白和回忆均以剧情时间为准，不按对话长短推移日期。');
       const line=s.undated?'':traceOf(s,n);
       if(line)parts.push('现场时间依据　'+line+'。');
       parts.push('逐件按发生日计时。回忆中的日期只作背景，提起旧事的时间只属于这次谈话，勿据此重算旧事。同日仍是今天，仅前一日可称昨天。旧台词或其他记忆标签与已核日期冲突时，以已核日期为准。人物年龄随剧情年份增长，与角色卡静态初值冲突时以【时隙】核算为准。计划不得当成经历。只谈角色已知的事，日期不明就省略时间。');
@@ -6252,7 +6305,7 @@
     const mainTime = s.uncertain ? '日期待核' : pName && clockStr ? `${pName} ${clockStr}` : (pName || clockStr || (d ? calendar(d) : '等待校准'));
     const todayRec = d ? s.days?.find(x => x.date === calendar(d)) : null;
     const todayWd = d ? dayWeekdayLabel(d, todayRec?.wdLabel, todayRec?.fictional) : '';
-    const day = d ? `${s.uncertain?'上次确认 · ':''}${d.y}年${d.m}月${d.d}日${todayWd ? ' · ' + todayWd : ''}` : '';
+    const day = d ? `${s.uncertain?'上次确认 · ':''}${eraYearText(d.y, s)}${d.m}月${d.d}日${todayWd ? ' · ' + todayWd : ''}` : '';
     const locEnabled = isLocationEnabled(s);
     if (locEnabled) s.locations = resolveDualLocations(s, context());
     const loc = s.locations || { charName: '角色', userName: '你', charPlace: '', userPlace: '', apart: false };
@@ -6303,15 +6356,11 @@
 
       <details class="tc-tools"><summary>管理与重扫</summary>
       <div class="tc-btn-group">
-        <button class="tc-btn" id="tc-edit-now">校准时间</button>
-        <button class="tc-btn" id="tc-add-ev">手动记录</button>
-        <button class="tc-btn" id="tc-scan-merge">重新扫描</button>
-      </div>
-      <div class="tc-btn-group">
-        <button class="tc-btn" data-shift="15">+15 分</button>
-        <button class="tc-btn" data-shift="60">+1 小时</button>
-        <button class="tc-btn" data-shift="1440">+1 天</button>
-        <button class="tc-btn" id="tc-auto-now">恢复读取</button>
+        <button type="button" class="tc-btn" id="tc-edit-now">校准时间</button>
+        <button type="button" class="tc-btn" id="tc-edit-era">自定义纪年</button>
+        <button type="button" class="tc-btn" id="tc-add-ev">手动记录</button>
+        <button type="button" class="tc-btn" id="tc-scan-merge">重新扫描</button>
+        <button type="button" class="tc-btn" id="tc-auto-now">恢复读取</button>
       </div></details>
     </section>
 
@@ -6333,7 +6382,6 @@
       <div id="tc-raw-times"></div>
     </details>`;
 
-    body.querySelectorAll('[data-shift]').forEach(b => b.onclick = () => shiftNow(Number(b.dataset.shift)));
     const editLocBtn = body.querySelector('#tc-edit-loc'); if (editLocBtn) editLocBtn.onclick = () => openLocationEditor(s);
     const resetLocBtn = body.querySelector('#tc-reset-loc');
     if (resetLocBtn) {
@@ -6371,6 +6419,7 @@
       else auto();
     };
     const quickEditNow = body.querySelector('#tc-quick-edit-now'); if (quickEditNow) quickEditNow.onclick = () => body.querySelector('#tc-edit-now').click();
+    body.querySelector('#tc-edit-era').onclick = () => openEraModal(s, d);
     body.querySelector('#tc-add-ev').onclick = () => openEventEditor(null, s, d);
     body.querySelector('#tc-scan-merge').onclick = async () => {
       resetOutput(s); resetBooks(s); s.historyIndex=null;
@@ -6460,7 +6509,7 @@
       for (const e of s.manual.slice(offset, offset + 30)) {
         const a = parse(e.date, d, true);
         const item = doc.createElement('div'); item.className = 'tc-item';
-        item.innerHTML = `<div class="tc-label">${escapeHtml(e.source)} · ${escapeHtml(softDate(a) || e.date)}${(isLocationEnabled(s) && e.place) ? ' · ' + escapeHtml(e.place) : ''}${e.pinned ? ' · 已置顶' : ''}</div>
+        item.innerHTML = `<div class="tc-label">${escapeHtml(e.source)} · ${escapeHtml(eraSoftDate(a, false, s) || e.date)}${(isLocationEnabled(s) && e.place) ? ' · ' + escapeHtml(e.place) : ''}${e.pinned ? ' · 已置顶' : ''}</div>
         <div class="tc-item-head"><span class="tc-badge">${escapeHtml(panelTime(a, d) || '未校准')}</span><div class="tc-mini-actions">
         <button class="tc-icon-btn">${e.pinned ? '取消置顶' : '置顶'}</button><button class="tc-icon-btn">编辑</button><button class="tc-icon-btn del">${e.auto ? '隐藏' : '删除'}</button></div></div>
         <div class="tc-note">${escapeHtml(e.note)}</div><div class="tc-hint">${escapeHtml(e.keywords?.join(' · '))}</div>`;
@@ -7465,6 +7514,52 @@
     return out;
   }
 
+  function openEraModal(s, d) {
+    const isChatOverride = !!s.chatEra;
+    const initScope = isChatOverride ? 'chat' : 'char';
+    const cur = isChatOverride ? s.chatEra : (s.charEra || { prefix: '', cn: false });
+    const sampleY = d?.y || 7, sampleM = d?.m || 3, sampleD = d?.d || 15;
+    openFormModal('自定义纪年（年号）', `
+      <label class="tc-label" for="tc-era-scope">生效范围</label>
+      <select id="tc-era-scope" class="tc-input" style="margin-bottom:10px">
+        <option value="char" ${initScope === 'char' ? 'selected' : ''}>当前角色卡通用（同卡新开聊天自动沿用）</option>
+        <option value="chat" ${initScope === 'chat' ? 'selected' : ''}>仅当前聊天（覆盖角色卡设置）</option>
+      </select>
+      <label class="tc-label" for="tc-era-prefix">年号 / 纪年前缀（选填，留空恢复公历）</label>
+      <input id="tc-era-prefix" class="tc-input" maxlength="16" style="margin-bottom:10px" value="${escapeHtml(cur.prefix || '')}" placeholder="如：庆历、大盛天启、星历">
+      <label class="tc-toggle-row" style="margin-bottom:10px;"><span>中文数字年份（如 1→元年、7→七年）</span><input type="checkbox" id="tc-era-cn" ${cur.cn ? 'checked' : ''}></label>
+      <div class="tc-hint" id="tc-era-preview" style="margin:0 0 8px;color:var(--tc-text);"></div>
+      <div class="tc-hint" style="margin:0;">仅改变面板、日历及发给 AI 的纪年名称，不影响底层天数推算与纪念日计算。</div>
+    `, form => {
+      const scope = form.querySelector('#tc-era-scope').value === 'chat' ? 'chat' : 'char';
+      const prefix = form.querySelector('#tc-era-prefix').value.trim().slice(0, 16);
+      const cn = !!form.querySelector('#tc-era-cn').checked;
+      const val = (prefix || cn) ? { prefix, cn } : null;
+      if (scope === 'char') {
+        s.charEra = val;
+        s.chatEra = null;
+      } else {
+        s.chatEra = { prefix, cn };
+      }
+      resetOutput(s);
+      saveStore();
+      renderDrawer();
+      showToast(val ? ('已设置纪年：' + (prefix || '中文年份')) : (scope === 'chat' ? '当前聊天已恢复公历' : '已恢复默认公历'));
+    });
+    const box = ui.getElementById('tc-modal-box');
+    const preEl = box.querySelector('#tc-era-prefix');
+    const cnEl = box.querySelector('#tc-era-cn');
+    const prevEl = box.querySelector('#tc-era-preview');
+    const updatePrev = () => {
+      const p = preEl.value.trim().slice(0, 16), cn = !!cnEl.checked;
+      const fake = { chatEra: (p || cn) ? { prefix: p, cn } : null, charEra: null };
+      prevEl.textContent = '预览：' + eraYearText(sampleY, fake) + sampleM + '月' + sampleD + '日';
+    };
+    preEl.oninput = updatePrev;
+    cnEl.onchange = updatePrev;
+    updatePrev();
+  }
+
   function openHolidayModal(s) {
     const cur = s.holidaySets || { foreign: false, traditional: false, solar: false, solarTerms: false };
     const draftSets = { foreign: !!cur.foreign, traditional: !!cur.traditional, solar: !!cur.solar, solarTerms: !!cur.solarTerms };
@@ -7588,7 +7683,7 @@
       card.innerHTML = `<div class="tc-cal-head">
         <div class="tc-cal-nav">
           <button type="button" class="tc-cal-arrow" id="tc-cy-prev" aria-label="上一年">‹</button>
-          <span class="tc-cal-title-btn" style="cursor:default;">${y}年</span>
+          <span class="tc-cal-title-btn" style="cursor:default;">${escapeHtml(eraYearText(y, s))}</span>
           <button type="button" class="tc-cal-arrow" id="tc-cy-next" aria-label="下一年">›</button>
         </div>
         <div class="tc-mini-actions">
@@ -7644,7 +7739,7 @@
     card.innerHTML = `<div class="tc-cal-head">
       <div class="tc-cal-nav">
         <button type="button" class="tc-cal-arrow" id="tc-cm-prev" aria-label="上个月">‹</button>
-        <button type="button" class="tc-cal-title-btn" id="tc-cm-year" title="切换到全年视图">${y}年${m}月 ▾</button>
+        <button type="button" class="tc-cal-title-btn" id="tc-cm-year" title="切换到全年视图">${escapeHtml(eraYearText(y, s))}${m}月 ▾</button>
         <button type="button" class="tc-cal-arrow" id="tc-cm-next" aria-label="下个月">›</button>
       </div>
       <div class="tc-mini-actions">
@@ -7728,7 +7823,7 @@
     }
 
     detail.innerHTML = `<div class="tc-cal-detail-head">
-      <div><b>${sy}年${sm}月${sd}日 · ${selWd}</b>${selKey === todayKey ? ' <span class="tc-badge">今天</span>' : ''}${selLun ? '<div class="tc-hint" style="margin:2px 0 0;">农历 ' + escapeHtml(selLun.fullLabel) + '</div>' : ''}</div>
+      <div><b>${escapeHtml(eraYearText(sy, s))}${sm}月${sd}日 · ${selWd}</b>${selKey === todayKey ? ' <span class="tc-badge">今天</span>' : ''}${selLun ? '<div class="tc-hint" style="margin:2px 0 0;">农历 ' + escapeHtml(selLun.fullLabel) + '</div>' : ''}</div>
       <button type="button" class="tc-icon-btn" id="tc-cal-add-anniv">＋ 设纪念日</button>
     </div><div class="tc-cal-detail-list">${detailRows}</div>`;
 
