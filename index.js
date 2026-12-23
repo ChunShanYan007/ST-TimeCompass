@@ -10,7 +10,7 @@
   }
 
   const APP_NAME = '时隙';
-  const RELEASE = {"id":"st-time-compass","version":"0.3.0","repository":"ChunShanYan007/ST-TimeCompass","history":[{"ver":"v0.3.0","date":"2026-12-23","items":["新增第三个通用时间源「状态栏 / 变量」：不依赖柏宝书或预设摘要，支持自动识别包裹标签（如 <状态栏>）、顶部状态栏与含日期的对话变量，也可手动按标题词定位，点选即锁定位置并可按当前角色卡或当前预设保存。","状态栏模式支持同款「随下一轮回复核对一次」格式学习（本地样本反验通过才保存），且默认只读不改写楼层状态栏原文，不影响原卡渲染与变量更新。"]},{"ver":"v0.2.5","date":"2026-12-23","items":["新增 TauriTavern 历史滑动按需加载兼容，可补全读取全部历史楼层摘要（不影响标准酒馆使用）。"]},{"ver":"v0.2.4","date":"2026-12-22","items":["新增「自定义纪年（年号）」功能（位于「管理与重扫」），支持自定义年号前缀与中文数字年份（如 1→元年、7→七年），顶部时间、时间脉络、日历及发给 AI 的时间块同步生效。","自定义纪年默认按当前角色卡通用保存（同卡新开聊天自动沿用），也可切换为仅当前聊天单独覆盖；精简「管理与重扫」，移除 +15 分 / +1 小时 / +1 天快捷拨时按钮。"]},{"ver":"v0.2.3","date":"2026-12-22","items":["修复日历与节日设置弹窗点「取消」仍改写开关的问题，并在保存时同步刷新发包缓存；修正弹窗提示文案与说明文档。","修复公元 1–99 年低年份架空纪年的月历与节气日期偏移，并将更新日志精简为仅展示当前与上一版记录。"]},{"ver":"v0.2.2","date":"2026-12-22","items":["新增「二十四节气」独立节日分组，支持任意年份精确排布，并与传统节日里的清明、冬至自动去重。","四套内置节日改为默认全部关闭；勾选哪套就在月历显示哪套，未勾选的日期自动按农历展示。"]},{"ver":"v0.2.1","date":"2026-12-22","items":["自动检查更新改为「5 分钟 / 30 分钟 / 关闭」三选一（默认 5 分钟），进酒馆启动时立即检测一次。","检查更新请求自动附带时间戳穿透 CDN 缓存，发版后可即时检测到新版并直接更新。"]},{"ver":"v0.2.0","date":"2026-12-22","items":["时间脉络新增「脉络 / 日历」原地切换，支持公历月历、全年 12 月年视图与自动闰年/跨年推算，点击日期可查看当天节日、纪念日与记录并快捷添加纪念日。","内置农历显示与三套节日分组（外国节日、传统节日、公历节日按国内通行日期），支持按组开关日历显示及单个节日独立控制是否参与当天首次对话提醒。"]},{"ver":"v0.1.1","date":"2026-12-21","items":["修复柏宝书时间源逐楼扫描漏读实际楼层的问题。","隐藏「当前聊天开关」中自动探测的聊天资料与附加字段勾选项。"]},{"ver":"v0.1.0","date":"2026-12-21","items":["支持消息摘要与柏宝书双时间源，新聊天自动沿用全局默认，旧聊天保留各自来源；新摘要缺日期时自动暂停相对天数推算。","发包前自动将历史摘要、柏宝书与世界书中的绝对日期换算为相对时间，支持跨日范围、跨年上下文顺延、空行分段承接，以及引号/书名号道具日期与明确出生日期保护。","支持多种消息摘要格式与本地试跑，可选随下一轮回复核对一次格式。切换预设时提示核对。","纪念日支持每年、每隔 N 天与仅一次，支持月日及起止区间、角色卡跨聊天共享；按剧情年份动态核算周岁，生日面板可查看出生时长与下次生日倒计时。","面板精简为单行最近记录地点（仅本地展示，不注入 AI），附发包自检、本地试查与带校验回滚的备份导入导出。","GitHub 扩展首次发布。发现新版时，点击版本号旁的「更新」查看日志，确认后安装，刷新后启用。点击版本号可手动检查或关闭自动检查。"]}]}; // @release
+  const RELEASE = {"id":"st-time-compass","version":"0.3.1","repository":"ChunShanYan007/ST-TimeCompass","history":[{"ver":"v0.3.1","date":"2026-12-23","items":["新增内置节日按需核对：平时聊天主动提到已勾选（且未单日屏蔽）的节日名时，自动后台核算具体日期、星期与距离天数，并提示按剧情口语按需提及、不必全念；未勾选或已单日屏蔽的节日绝不注入。","过滤「雨水 / 小雪 / 大雪」等天气词误触发，仅在结合节气或日期语境时核对，并与当天首次节日提醒自动去重。"]},{"ver":"v0.3.0","date":"2026-12-23","items":["新增第三个通用时间源「状态栏 / 变量」：不依赖柏宝书或预设摘要，支持自动识别包裹标签（如 <状态栏>）、顶部状态栏与含日期的对话变量，也可手动按标题词定位，点选即锁定位置并可按当前角色卡或当前预设保存。","状态栏模式支持同款「随下一轮回复核对一次」格式学习（本地样本反验通过才保存），且默认只读不改写楼层状态栏原文，不影响原卡渲染与变量更新。"]},{"ver":"v0.2.5","date":"2026-12-23","items":["新增 TauriTavern 历史滑动按需加载兼容，可补全读取全部历史楼层摘要（不影响标准酒馆使用）。"]},{"ver":"v0.2.4","date":"2026-12-22","items":["新增「自定义纪年（年号）」功能（位于「管理与重扫」），支持自定义年号前缀与中文数字年份（如 1→元年、7→七年），顶部时间、时间脉络、日历及发给 AI 的时间块同步生效。","自定义纪年默认按当前角色卡通用保存（同卡新开聊天自动沿用），也可切换为仅当前聊天单独覆盖；精简「管理与重扫」，移除 +15 分 / +1 小时 / +1 天快捷拨时按钮。"]},{"ver":"v0.2.3","date":"2026-12-22","items":["修复日历与节日设置弹窗点「取消」仍改写开关的问题，并在保存时同步刷新发包缓存；修正弹窗提示文案与说明文档。","修复公元 1–99 年低年份架空纪年的月历与节气日期偏移，并将更新日志精简为仅展示当前与上一版记录。"]},{"ver":"v0.2.2","date":"2026-12-22","items":["新增「二十四节气」独立节日分组，支持任意年份精确排布，并与传统节日里的清明、冬至自动去重。","四套内置节日改为默认全部关闭；勾选哪套就在月历显示哪套，未勾选的日期自动按农历展示。"]},{"ver":"v0.2.1","date":"2026-12-22","items":["自动检查更新改为「5 分钟 / 30 分钟 / 关闭」三选一（默认 5 分钟），进酒馆启动时立即检测一次。","检查更新请求自动附带时间戳穿透 CDN 缓存，发版后可即时检测到新版并直接更新。"]},{"ver":"v0.2.0","date":"2026-12-22","items":["时间脉络新增「脉络 / 日历」原地切换，支持公历月历、全年 12 月年视图与自动闰年/跨年推算，点击日期可查看当天节日、纪念日与记录并快捷添加纪念日。","内置农历显示与三套节日分组（外国节日、传统节日、公历节日按国内通行日期），支持按组开关日历显示及单个节日独立控制是否参与当天首次对话提醒。"]},{"ver":"v0.1.1","date":"2026-12-21","items":["修复柏宝书时间源逐楼扫描漏读实际楼层的问题。","隐藏「当前聊天开关」中自动探测的聊天资料与附加字段勾选项。"]},{"ver":"v0.1.0","date":"2026-12-21","items":["支持消息摘要与柏宝书双时间源，新聊天自动沿用全局默认，旧聊天保留各自来源；新摘要缺日期时自动暂停相对天数推算。","发包前自动将历史摘要、柏宝书与世界书中的绝对日期换算为相对时间，支持跨日范围、跨年上下文顺延、空行分段承接，以及引号/书名号道具日期与明确出生日期保护。","支持多种消息摘要格式与本地试跑，可选随下一轮回复核对一次格式。切换预设时提示核对。","纪念日支持每年、每隔 N 天与仅一次，支持月日及起止区间、角色卡跨聊天共享；按剧情年份动态核算周岁，生日面板可查看出生时长与下次生日倒计时。","面板精简为单行最近记录地点（仅本地展示，不注入 AI），附发包自检、本地试查与带校验回滚的备份导入导出。","GitHub 扩展首次发布。发现新版时，点击版本号旁的「更新」查看日志，确认后安装，刷新后启用。点击版本号可手动检查或关闭自动检查。"]}]}; // @release
   const APP_VER = 'v'+RELEASE.version;
   const APP_AUTHOR = '春山宴';
   const APP_DC = '宴邀春山';
@@ -4372,8 +4372,8 @@
     if(ageLine)parts.push(ageLine);
     const reminder=anniversaryHint(s,c,n,q,withPrev);
     if(reminder.text)parts.push(reminder.text);
-    const holRem=holidayHint(s,n);
-    if(holRem.text){ parts.push(holRem.text); reminder.holidayDay=holRem.holidayDay; }
+    const holRem=holidayHint(s,n,q);
+    if(holRem.text){ parts.push(holRem.text); if(holRem.holidayDay)reminder.holidayDay=holRem.holidayDay; }
     return { payload: parts.length ? tag + '\n' + parts.join('\n') : '', evidence, terms,reminder };
   }
 
@@ -7979,7 +7979,180 @@
     return list;
   }
 
-  function holidayHint(s, n) {
+  const HOLIDAY_ALIASES = {
+    for_xmas: ['圣诞节', '圣诞'],
+    for_nye: ['跨年夜', '跨年'],
+    trad_xiaonian_n: ['北方小年', '小年'],
+    trad_xiaonian_s: ['南方小年', '小年'],
+    trad_chuxi: ['除夕夜', '除夕', '大年三十', '年夜饭'],
+    trad_spring: ['春节', '大年初一', '过年'],
+    trad_lantern: ['元宵节', '元宵'],
+    trad_shangsi: ['上巳节', '上巳'],
+    trad_qingming: ['清明节', '清明'],
+    trad_dragonboat: ['端午节', '端午'],
+    trad_qixi: ['七夕节', '七夕'],
+    trad_zhongyuan: ['中元节', '中元'],
+    trad_midautumn: ['中秋节', '中秋'],
+    trad_chongyang: ['重阳节', '重阳'],
+    trad_hanyi: ['寒衣节', '寒衣'],
+    trad_xiayuan: ['下元节', '下元'],
+    trad_laba: ['腊八节', '腊八'],
+    sol_newyear: ['元旦节', '元旦'],
+    sol_women: ['三八妇女节', '妇女节', '三八节'],
+    sol_labor: ['五一劳动节', '劳动节'],
+    sol_youth: ['五四青年节', '青年节'],
+    sol_children: ['六一儿童节', '儿童节'],
+    sol_national: ['国庆节', '国庆']
+  };
+  const WEATHER_HOMONYM_IDS = new Set(['st_yushui', 'st_xiaoxue', 'st_daxue']);
+  const HOLIDAY_TERM_CTX_RX = /(?:节气|哪天|几号|几月|什么时候|还有几天|隔几天|差几天|多久|快到|过了|今天是|明天是|后天是|今年|明年|去年|前年|后年|\d{4}年)/;
+  const HOLIDAY_PAST_CUE_RX = /(?:上次|刚过|过了多久|过去几天|那次|之前[^，。！？\n]{0,6}过)/;
+  const HOLIDAY_FUTURE_CUE_RX = /(?:还有|快到|下次|距离|倒计时|准备|打算|马上|什么时候|哪天|几号)/;
+  const holidayYearDateCache = new Map();
+
+  function holidayDatesInYear(h, y) {
+    if (!h || !Number.isFinite(y) || y < 1 || y > 9999) return [];
+    if ((h.type === 'lunar' || h.type === 'chuxi') && (y < 1900 || y > 2199)) return [];
+    const ck = y + ':' + h.id;
+    if (holidayYearDateCache.has(ck)) return holidayYearDateCache.get(ck);
+    let out = [];
+    if (h.type === 'solar') {
+      out = [{ y, m: h.m, d: h.d, p: 3 }];
+    } else if (h.type === 'nth') {
+      const firstWd = utcDate(y, h.m, 1).getUTCDay();
+      const d = 1 + ((h.wd - firstWd + 7) % 7) + (h.n - 1) * 7;
+      out = [{ y, m: h.m, d, p: 3 }];
+    } else if (h.type === 'easter') {
+      const e = easterOf(y);
+      out = [{ y, m: e.m, d: e.d, p: 3 }];
+    } else if (h.type === 'qingming') {
+      const t = solarTermsOfYear(y)[6];
+      if (t) out = [{ y, m: t.m, d: t.d, p: 3 }];
+    } else if (h.type === 'dongzhi') {
+      const t = solarTermsOfYear(y)[23];
+      if (t) out = [{ y, m: t.m, d: t.d, p: 3 }];
+    } else if (h.type === 'term') {
+      const t = solarTermsOfYear(y)[h.termIdx];
+      if (t) out = [{ y, m: t.m, d: t.d, p: 3 }];
+    } else if (h.type === 'chuxi') {
+      const start = daynum({ y, m: 1, d: 18 }), end = daynum({ y, m: 2, d: 22 });
+      for (let dn = start; dn <= end; dn++) {
+        const cur = at(dn), lun = lunarOf(cur.y, cur.m, cur.d);
+        if (lun && lun.month === 12 && !lun.isLeap && lun.day >= 29) {
+          const nxt = at(dn + 1), nl = lunarOf(nxt.y, nxt.m, nxt.d);
+          if (nl && nl.month === 1 && nl.day === 1 && !nl.isLeap) out.push({ y: cur.y, m: cur.m, d: cur.d, p: 3 });
+        }
+      }
+    } else if (h.type === 'lunar') {
+      const yStart = daynum({ y, m: 1, d: 1 }), yEnd = daynum({ y, m: 12, d: 31 });
+      const ranges = h.m === 12
+        ? [[yStart, Math.min(yEnd, daynum({ y, m: 2, d: 25 }))], [daynum({ y, m: 12, d: 10 }), yEnd]]
+        : [[Math.max(yStart, daynum({ y, m: h.m, d: 1 })), Math.min(yEnd, daynum({ y, m: h.m, d: 1 }) + 75)]];
+      for (const [sDn, eDn] of ranges) {
+        for (let dn = sDn; dn <= eDn; dn++) {
+          const cur = at(dn), lun = lunarOf(cur.y, cur.m, cur.d);
+          if (lun && !lun.isLeap && lun.month === h.m && lun.day === h.d) out.push({ y: cur.y, m: cur.m, d: cur.d, p: 3 });
+        }
+      }
+    }
+    if (holidayYearDateCache.size > 2000) holidayYearDateCache.clear();
+    holidayYearDateCache.set(ck, out);
+    return out;
+  }
+
+  function pickHolidayDateForQuery(h, n, query) {
+    const todayNum = daynum(n);
+    const ym = query.match(/(\d{4})年/);
+    let targetY = null;
+    if (ym) targetY = parseInt(ym[1], 10);
+    else if (/前年/.test(query)) targetY = n.y - 2;
+    else if (/去年/.test(query)) targetY = n.y - 1;
+    else if (/明年/.test(query)) targetY = n.y + 1;
+    else if (/后年/.test(query)) targetY = n.y + 2;
+    else if (/今年/.test(query)) targetY = n.y;
+    if (targetY !== null) {
+      const list = holidayDatesInYear(h, targetY);
+      if (!list.length) return null;
+      if (list.length === 1) return list[0];
+      return list.reduce((best, cur) => Math.abs(daynum(cur) - todayNum) < Math.abs(daynum(best) - todayNum) ? cur : best, list[0]);
+    }
+    const all = [];
+    const seen = new Set();
+    for (const yr of [n.y - 1, n.y, n.y + 1]) {
+      for (const dt of holidayDatesInYear(h, yr)) {
+        const k = ymdKey(dt.y, dt.m, dt.d);
+        if (!seen.has(k)) { seen.add(k); all.push(dt); }
+      }
+    }
+    all.sort((a, b) => daynum(a) - daynum(b));
+    const exact = all.find(dt => daynum(dt) === todayNum);
+    if (exact) return exact;
+    const next = all.find(dt => daynum(dt) > todayNum) || null;
+    let prev = null;
+    for (let i = all.length - 1; i >= 0; i--) { if (daynum(all[i]) < todayNum) { prev = all[i]; break; } }
+    const hasPast = HOLIDAY_PAST_CUE_RX.test(query);
+    const hasFuture = HOLIDAY_FUTURE_CUE_RX.test(query);
+    if (hasPast && !hasFuture && prev) return prev;
+    if (!hasFuture && prev && (todayNum - daynum(prev)) <= 7) return prev;
+    return next || prev;
+  }
+
+  function matchMentionedHolidays(q, s, n, sets, muted, skipIds) {
+    const text = dialogueOnly(q || '', s);
+    if (!text) return [];
+    // 与 holidaysForDate 保持一致：同时开启传统节日与节气时，清明/冬至统一走传统节日条目，避免单日屏蔽穿透或当天重复
+    const enabled = HOLIDAY_DEFS.filter(h => {
+      if (!sets[h.group]) return false;
+      if (sets.traditional && (h.id === 'st_qingming' || h.id === 'st_dongzhi')) return false;
+      return !muted.has(h.id);
+    });
+    if (!enabled.length) return [];
+    const terms = [];
+    for (const h of enabled) {
+      const aliases = HOLIDAY_ALIASES[h.id] || [h.name];
+      for (const kw of aliases) terms.push({ kw, h });
+    }
+    terms.sort((a, b) => b.kw.length - a.kw.length);
+    const localCtx = kw => {
+      const idx = text.indexOf(kw);
+      if (idx < 0) return text;
+      const before = text.slice(Math.max(0, idx - 8), idx);
+      const ms = [...before.matchAll(/\d{4}年|前年|去年|今年|明年|后年/g)];
+      if (ms.length) return ms[ms.length - 1][0] + text.slice(idx, idx + kw.length + 8);
+      return text;
+    };
+    let rest = text;
+    const picked = [];
+    const seenIds = new Set(skipIds || []);
+    for (const { kw, h } of terms) {
+      if (picked.length >= 3) break;
+      if (seenIds.has(h.id)) continue;
+      if (WEATHER_HOMONYM_IDS.has(h.id) && !HOLIDAY_TERM_CTX_RX.test(text)) continue;
+      if (!rest.includes(kw)) continue;
+      const ctxText = localCtx(kw);
+      // 「小年」允许同时命中南北方小年（若两者都启用且未屏蔽）
+      if (kw === '小年') {
+        const pair = enabled.filter(x => (x.id === 'trad_xiaonian_n' || x.id === 'trad_xiaonian_s') && !seenIds.has(x.id));
+        for (const x of pair) {
+          if (picked.length >= 3) break;
+          const dt = pickHolidayDateForQuery(x, n, ctxText);
+          if (!dt) continue;
+          seenIds.add(x.id);
+          picked.push({ h: x, dt });
+        }
+        rest = rest.split(kw).join(' ');
+        continue;
+      }
+      const dt = pickHolidayDateForQuery(h, n, ctxText);
+      if (!dt) continue;
+      seenIds.add(h.id);
+      picked.push({ h, dt });
+      rest = rest.split(kw).join(' ');
+    }
+    return picked;
+  }
+
+  function holidayHint(s, n, q = '') {
     if (!s || !n || s.undated || s.uncertain || !recording(s) || STORE.settings.rewriteOnly) return {};
     const sets = s.holidaySets || { foreign: false, traditional: false, solar: false, solarTerms: false };
     if (!sets.foreign && !sets.traditional && !sets.solar && !sets.solarTerms) return {};
@@ -7988,14 +8161,39 @@
       const prev = parse(s.holidayNotified, null, true);
       if (!prev || todayNum < daynum(prev)) { s.holidayNotified = ''; saveStore(); }
     }
-    if (s.holidayNotified === todayKey) return {};
     const muted = new Set(Array.isArray(s.holidayMute) ? s.holidayMute : []);
-    const hits = holidaysForDate(n.y, n.m, n.d, sets).filter(h => !muted.has(h.id));
-    if (!hits.length) return {};
-    return {
-      holidayDay: todayKey,
-      text: '【今日节日】今天是' + hits.map(h => h.name).join('、') + '（仅当天首次提醒，情境合适时自然提及，勿生硬照读）。'
-    };
+    const parts = [];
+    let holidayDay = '';
+    const todayHitIds = new Set();
+    if (s.holidayNotified !== todayKey) {
+      const hits = holidaysForDate(n.y, n.m, n.d, sets).filter(h => !muted.has(h.id));
+      if (hits.length) {
+        holidayDay = todayKey;
+        for (const h of hits) todayHitIds.add(h.id);
+        parts.push('【今日节日】今天是' + hits.map(h => h.name).join('、') + '（仅当天首次提醒，情境合适时自然提及，勿生硬照读）。');
+      }
+    }
+    if (q) {
+      const mentioned = matchMentionedHolidays(q, s, n, sets, muted, todayHitIds);
+      if (mentioned.length) {
+        const lines = mentioned.map(({ h, dt }) => {
+          const diff = daynum(dt) - todayNum;
+          const rel = diff === 0 ? '今天'
+            : diff === 1 ? '明天'
+            : diff === 2 ? '后天'
+            : diff > 2 ? '还有' + diff + '天'
+            : diff === -1 ? '昨天'
+            : diff === -2 ? '前天'
+            : '已过' + (-diff) + '天';
+          return h.name + '：' + eraSoftDate(dt, true, s) + '（' + rel + '）';
+        });
+        parts.push('【节日核对】仅作后台时间核对，按剧情和口语习惯按需提及，不必把日期、星期、天数全说出来，勿照表念。\n' + lines.join('\n'));
+      }
+    }
+    if (!parts.length) return {};
+    const res = { text: parts.join('\n') };
+    if (holidayDay) res.holidayDay = holidayDay;
+    return res;
   }
 
   let calState = { chatKey: '', mode: 'month', y: 0, m: 0, sel: '' };
