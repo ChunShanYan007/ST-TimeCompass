@@ -10,7 +10,7 @@
   }
 
   const APP_NAME = '时隙';
-  const RELEASE = {"id":"st-time-compass","version":"0.3.2","repository":"ChunShanYan007/ST-TimeCompass","history":[{"ver":"v0.3.2","date":"2026-12-25","items":["新增斜杠命令 /shixi（别名 /timecompass、/时隙），可直接写入酒馆原生 Quick Reply / QR 助手按钮随时开关时隙面板，并兼容 TauriTavern 延迟初始化。","优化「QR 快捷栏」按钮挂载方式：优先并入原生 #qr--bar .qr--buttons 容器以便 QR 助手识别收纳，且不会抢回已被收纳移走的按钮。"]},{"ver":"v0.3.1","date":"2026-12-23","items":["新增内置节日按需核对：平时聊天主动提到已勾选（且未单日屏蔽）的节日名时，自动后台核算具体日期、星期与距离天数，并提示按剧情口语按需提及、不必全念；未勾选或已单日屏蔽的节日绝不注入。","过滤「雨水 / 小雪 / 大雪」等天气词误触发，仅在结合节气或日期语境时核对，并与当天首次节日提醒自动去重。"]},{"ver":"v0.3.0","date":"2026-12-23","items":["新增第三个通用时间源「状态栏 / 变量」：不依赖柏宝书或预设摘要，支持自动识别包裹标签（如 <状态栏>）、顶部状态栏与含日期的对话变量，也可手动按标题词定位，点选即锁定位置并可按当前角色卡或当前预设保存。","状态栏模式支持同款「随下一轮回复核对一次」格式学习（本地样本反验通过才保存），且默认只读不改写楼层状态栏原文，不影响原卡渲染与变量更新。"]},{"ver":"v0.2.5","date":"2026-12-23","items":["新增 TauriTavern 历史滑动按需加载兼容，可补全读取全部历史楼层摘要（不影响标准酒馆使用）。"]},{"ver":"v0.2.4","date":"2026-12-22","items":["新增「自定义纪年（年号）」功能（位于「管理与重扫」），支持自定义年号前缀与中文数字年份（如 1→元年、7→七年），顶部时间、时间脉络、日历及发给 AI 的时间块同步生效。","自定义纪年默认按当前角色卡通用保存（同卡新开聊天自动沿用），也可切换为仅当前聊天单独覆盖；精简「管理与重扫」，移除 +15 分 / +1 小时 / +1 天快捷拨时按钮。"]},{"ver":"v0.2.3","date":"2026-12-22","items":["修复日历与节日设置弹窗点「取消」仍改写开关的问题，并在保存时同步刷新发包缓存；修正弹窗提示文案与说明文档。","修复公元 1–99 年低年份架空纪年的月历与节气日期偏移，并将更新日志精简为仅展示当前与上一版记录。"]},{"ver":"v0.2.2","date":"2026-12-22","items":["新增「二十四节气」独立节日分组，支持任意年份精确排布，并与传统节日里的清明、冬至自动去重。","四套内置节日改为默认全部关闭；勾选哪套就在月历显示哪套，未勾选的日期自动按农历展示。"]},{"ver":"v0.2.1","date":"2026-12-22","items":["自动检查更新改为「5 分钟 / 30 分钟 / 关闭」三选一（默认 5 分钟），进酒馆启动时立即检测一次。","检查更新请求自动附带时间戳穿透 CDN 缓存，发版后可即时检测到新版并直接更新。"]},{"ver":"v0.2.0","date":"2026-12-22","items":["时间脉络新增「脉络 / 日历」原地切换，支持公历月历、全年 12 月年视图与自动闰年/跨年推算，点击日期可查看当天节日、纪念日与记录并快捷添加纪念日。","内置农历显示与三套节日分组（外国节日、传统节日、公历节日按国内通行日期），支持按组开关日历显示及单个节日独立控制是否参与当天首次对话提醒。"]},{"ver":"v0.1.1","date":"2026-12-21","items":["修复柏宝书时间源逐楼扫描漏读实际楼层的问题。","隐藏「当前聊天开关」中自动探测的聊天资料与附加字段勾选项。"]},{"ver":"v0.1.0","date":"2026-12-21","items":["支持消息摘要与柏宝书双时间源，新聊天自动沿用全局默认，旧聊天保留各自来源；新摘要缺日期时自动暂停相对天数推算。","发包前自动将历史摘要、柏宝书与世界书中的绝对日期换算为相对时间，支持跨日范围、跨年上下文顺延、空行分段承接，以及引号/书名号道具日期与明确出生日期保护。","支持多种消息摘要格式与本地试跑，可选随下一轮回复核对一次格式。切换预设时提示核对。","纪念日支持每年、每隔 N 天与仅一次，支持月日及起止区间、角色卡跨聊天共享；按剧情年份动态核算周岁，生日面板可查看出生时长与下次生日倒计时。","面板精简为单行最近记录地点（仅本地展示，不注入 AI），附发包自检、本地试查与带校验回滚的备份导入导出。","GitHub 扩展首次发布。发现新版时，点击版本号旁的「更新」查看日志，确认后安装，刷新后启用。点击版本号可手动检查或关闭自动检查。"]}]}; // @release
+  const RELEASE = {"id":"st-time-compass","version":"0.3.3","repository":"ChunShanYan007/ST-TimeCompass","history":[{"ver":"v0.3.3","date":"2026-12-25","items":["正式对接 QR 助手开放接口（qrAssistantExtensionApi）：开启「QR 快捷栏」后，扩展版时隙会自动收进 QR 助手菜单并隐藏原按钮，同时支持白名单放回外层栏。","关闭「QR 快捷栏」或卸载扩展时自动清理 QR 助手注册项，兼容标准酒馆与 TauriTavern。"]},{"ver":"v0.3.2","date":"2026-12-25","items":["新增斜杠命令 /shixi（别名 /timecompass、/时隙），可直接写入酒馆原生 Quick Reply / QR 助手按钮随时开关时隙面板，并兼容 TauriTavern 延迟初始化。","优化「QR 快捷栏」按钮挂载方式：优先并入原生 #qr--bar .qr--buttons 容器以便 QR 助手识别收纳，且不会抢回已被收纳移走的按钮。"]},{"ver":"v0.3.1","date":"2026-12-23","items":["新增内置节日按需核对：平时聊天主动提到已勾选（且未单日屏蔽）的节日名时，自动后台核算具体日期、星期与距离天数，并提示按剧情口语按需提及、不必全念；未勾选或已单日屏蔽的节日绝不注入。","过滤「雨水 / 小雪 / 大雪」等天气词误触发，仅在结合节气或日期语境时核对，并与当天首次节日提醒自动去重。"]},{"ver":"v0.3.0","date":"2026-12-23","items":["新增第三个通用时间源「状态栏 / 变量」：不依赖柏宝书或预设摘要，支持自动识别包裹标签（如 <状态栏>）、顶部状态栏与含日期的对话变量，也可手动按标题词定位，点选即锁定位置并可按当前角色卡或当前预设保存。","状态栏模式支持同款「随下一轮回复核对一次」格式学习（本地样本反验通过才保存），且默认只读不改写楼层状态栏原文，不影响原卡渲染与变量更新。"]},{"ver":"v0.2.5","date":"2026-12-23","items":["新增 TauriTavern 历史滑动按需加载兼容，可补全读取全部历史楼层摘要（不影响标准酒馆使用）。"]},{"ver":"v0.2.4","date":"2026-12-22","items":["新增「自定义纪年（年号）」功能（位于「管理与重扫」），支持自定义年号前缀与中文数字年份（如 1→元年、7→七年），顶部时间、时间脉络、日历及发给 AI 的时间块同步生效。","自定义纪年默认按当前角色卡通用保存（同卡新开聊天自动沿用），也可切换为仅当前聊天单独覆盖；精简「管理与重扫」，移除 +15 分 / +1 小时 / +1 天快捷拨时按钮。"]},{"ver":"v0.2.3","date":"2026-12-22","items":["修复日历与节日设置弹窗点「取消」仍改写开关的问题，并在保存时同步刷新发包缓存；修正弹窗提示文案与说明文档。","修复公元 1–99 年低年份架空纪年的月历与节气日期偏移，并将更新日志精简为仅展示当前与上一版记录。"]},{"ver":"v0.2.2","date":"2026-12-22","items":["新增「二十四节气」独立节日分组，支持任意年份精确排布，并与传统节日里的清明、冬至自动去重。","四套内置节日改为默认全部关闭；勾选哪套就在月历显示哪套，未勾选的日期自动按农历展示。"]},{"ver":"v0.2.1","date":"2026-12-22","items":["自动检查更新改为「5 分钟 / 30 分钟 / 关闭」三选一（默认 5 分钟），进酒馆启动时立即检测一次。","检查更新请求自动附带时间戳穿透 CDN 缓存，发版后可即时检测到新版并直接更新。"]},{"ver":"v0.2.0","date":"2026-12-22","items":["时间脉络新增「脉络 / 日历」原地切换，支持公历月历、全年 12 月年视图与自动闰年/跨年推算，点击日期可查看当天节日、纪念日与记录并快捷添加纪念日。","内置农历显示与三套节日分组（外国节日、传统节日、公历节日按国内通行日期），支持按组开关日历显示及单个节日独立控制是否参与当天首次对话提醒。"]},{"ver":"v0.1.1","date":"2026-12-21","items":["修复柏宝书时间源逐楼扫描漏读实际楼层的问题。","隐藏「当前聊天开关」中自动探测的聊天资料与附加字段勾选项。"]},{"ver":"v0.1.0","date":"2026-12-21","items":["支持消息摘要与柏宝书双时间源，新聊天自动沿用全局默认，旧聊天保留各自来源；新摘要缺日期时自动暂停相对天数推算。","发包前自动将历史摘要、柏宝书与世界书中的绝对日期换算为相对时间，支持跨日范围、跨年上下文顺延、空行分段承接，以及引号/书名号道具日期与明确出生日期保护。","支持多种消息摘要格式与本地试跑，可选随下一轮回复核对一次格式。切换预设时提示核对。","纪念日支持每年、每隔 N 天与仅一次，支持月日及起止区间、角色卡跨聊天共享；按剧情年份动态核算周岁，生日面板可查看出生时长与下次生日倒计时。","面板精简为单行最近记录地点（仅本地展示，不注入 AI），附发包自检、本地试查与带校验回滚的备份导入导出。","GitHub 扩展首次发布。发现新版时，点击版本号旁的「更新」查看日志，确认后安装，刷新后启用。点击版本号可手动检查或关闭自动检查。"]}]}; // @release
   const APP_VER = 'v'+RELEASE.version;
   const APP_AUTHOR = '春山宴';
   const APP_DC = '宴邀春山';
@@ -6362,21 +6362,17 @@
       wandBtn.remove();
     }
 
-    const qrBar = doc.getElementById('qr--bar') || doc.getElementById('qr--bar-container');
-    const nativeQrGroup = qrBar?.querySelector?.('.qr--buttons:not(#tc-qr-group)') || null;
-    let qrGroup = doc.getElementById('tc-qr-group');
-    let qrHost = nativeQrGroup;
-    if (!qrHost && qrBar) {
-      if (!qrGroup && s.entryQR) {
-        qrGroup = doc.createElement('div');
-        qrGroup.id = 'tc-qr-group';
-        qrGroup.className = 'qr--buttons';
-        qrBar.appendChild(qrGroup);
+    // 注册到 QR 助手开放接口（window.qrAssistantExtensionApi），开启「QR 快捷栏」时自动收进 QR 助手菜单并隐藏原按钮，支持白名单放回
+    try {
+      if (!Array.isArray(win.qrAssistantExtensionApi)) win.qrAssistantExtensionApi = [];
+      const regIdx = win.qrAssistantExtensionApi.findIndex(x => x && x.dom_id === 'tc-qr-btn');
+      if (s.entryQR) {
+        if (regIdx < 0) win.qrAssistantExtensionApi.push({ dom_id: 'tc-qr-btn', group_name: APP_NAME, button_name: APP_NAME });
+      } else if (regIdx >= 0) {
+        win.qrAssistantExtensionApi.splice(regIdx, 1);
       }
-      qrHost = qrGroup || qrBar;
-    } else if (!qrHost) {
-      qrHost = doc.getElementById('nonQRFormItems');
-    }
+    } catch {}
+    const qrHost = doc.getElementById('qr--bar') || doc.getElementById('qr--bar-container') || doc.getElementById('nonQRFormItems');
     let qrBtn = doc.getElementById('tc-qr-btn');
     if (s.entryQR && qrHost) {
       if (!qrBtn) {
@@ -6389,14 +6385,9 @@
         qrBtn.title = '打开' + APP_NAME;
         qrBtn.textContent = '⏱ ' + APP_NAME;
         qrHost.appendChild(qrBtn);
-      } else if (nativeQrGroup && qrBtn.parentElement && (qrBtn.parentElement === qrBar || qrBtn.parentElement === qrGroup || qrBtn.parentElement.id === 'nonQRFormItems')) {
-        // 原生 .qr--buttons 延迟加载后自动并入（不抢走已被 QR 助手收纳移走的按钮）
-        nativeQrGroup.appendChild(qrBtn);
-        if (qrGroup && !qrGroup.children.length) qrGroup.remove();
       }
-    } else {
-      if (qrBtn) qrBtn.remove();
-      if (qrGroup) qrGroup.remove();
+    } else if (qrBtn) {
+      qrBtn.remove();
     }
   }
 
@@ -7209,7 +7200,7 @@
       <summary><span>面板入口与显示</span><span class="tc-fold-meta">${layoutNames[layout] || '上半屏'} · ${themeNames[themeMode] || '跟随酒馆'}</span></summary>
       <div class="tc-label" style="margin-top:2px;">打开入口（可多选，至少保留 1 个）</div>
       <div class="tc-btn-group">${[['entryEdge', '侧边悬浮耳'], ['entryWand', '魔法棒'], ['entryQR', 'QR 快捷栏']].map(([k, v]) => `<button class="tc-btn ${cfg[k] ? 'active' : ''}" data-entry="${k}">${cfg[k] ? '✓ ' : ''}${v}</button>`).join('')}</div>
-      <div class="tc-hint" style="margin-top:4px;">支持在原生 QR 集 / QR 助手里新建按钮并填写 <code>/shixi</code> 打开面板（此时可关闭「QR 快捷栏」）。</div>
+      <div class="tc-hint" style="margin-top:4px;">开启「QR 快捷栏」会自动对接 QR 助手收纳菜单，并支持在 QR 助手白名单中放回外层栏。</div>
       <div class="tc-label" style="margin-top:8px;">窗口显示方式</div>
       <div class="tc-btn-group">${[['top', '上半屏'], ['center', '居中'], ['bottom', '下半屏'], ['full', '全屏']].map(([k, v]) => `<button type="button" class="tc-btn ${layout === k ? 'active' : ''}" data-layout="${k}">${layout === k ? '✓ ' : ''}${v}</button>`).join('')}</div>
       <div class="tc-label" style="margin-top:8px;">外观主题${themeFollowTag}</div>
@@ -8912,7 +8903,6 @@
   }
   const off = [];
   function update() {
-    if (!slashRegistered) registerTimeCompassSlash();
     clearTimeout(timer);
     timer = setTimeout(() => {
       if (!active) return;
@@ -8981,7 +8971,7 @@
   let bookTimer, memTimer, settingsTimer;
   function onSettingsSync() {
     clearTimeout(settingsTimer);
-    settingsTimer = setTimeout(() => { if (!active) return; registerTimeCompassSlash(); syncEntryPoints(); applyTheme(); checkPresetSwitch(); }, 180);
+    settingsTimer = setTimeout(() => { if (!active) return; syncEntryPoints(); applyTheme(); checkPresetSwitch(); }, 180);
   }
   function worldChanged() {
     if (STORE.settings.enabled === false) return;
@@ -8998,41 +8988,6 @@
     if(target) { target.checkLeaves=true; target.dirty=true; }
     memTimer = setTimeout(() => { if (state===target && active) update(); }, 200);
   }
-  function toggleDrawer() {
-    if (!active) return;
-    const dr = ui.getElementById('tc-drawer');
-    if (dr?.classList.contains('open')) closeDrawer();
-    else openDrawer();
-  }
-  let slashRegistered = false;
-  function registerTimeCompassSlash() {
-    if (slashRegistered) return;
-    const c = context();
-    const run = () => { toggleDrawer(); return ''; };
-    try {
-      const parser = c?.SlashCommandParser || win.SlashCommandParser;
-      const Cmd = c?.SlashCommand || win.SlashCommand;
-      if (parser?.addCommandObject && Cmd?.fromProps) {
-        parser.addCommandObject(Cmd.fromProps({
-          name: 'shixi',
-          aliases: ['timecompass', '时隙'],
-          returns: '打开或关闭时隙面板',
-          helpString: '打开或关闭「时隙」剧情时间面板（可直接写入 Quick Reply / QR 助手按钮）',
-          callback: run
-        }));
-        slashRegistered = true;
-        return;
-      }
-      const reg = c?.registerSlashCommand || win.registerSlashCommand;
-      if (typeof reg === 'function') {
-        for (const cmd of ['shixi', 'timecompass', '时隙']) {
-          try { reg(cmd, run, [], '打开或关闭「时隙」面板', true, true); } catch {}
-        }
-        slashRegistered = true;
-      }
-    } catch {}
-  }
-
   const onDocEntryClick = (e) => {
     const qrHit = e.target?.closest?.('#tc-qr-btn, [data-tc-qr="1"]');
     if (qrHit && STORE.settings.entryQR) {
@@ -9068,14 +9023,13 @@
     for (const f of off) try { f(); } catch { }
     closeDrawer();
     host.remove();
-    for (const id of ['tc-wand-btn', 'tc-qr-btn', 'tc-qr-group']) doc.getElementById(id)?.remove();
+    for (const id of ['tc-wand-btn', 'tc-qr-btn']) doc.getElementById(id)?.remove();
+    try { if (Array.isArray(win.qrAssistantExtensionApi)) win.qrAssistantExtensionApi = win.qrAssistantExtensionApi.filter(x => x?.dom_id !== 'tc-qr-btn'); } catch {}
     if (win.__TIME_COMPASS_CLEANUP__ === cleanup) delete win.__TIME_COMPASS_CLEANUP__;
-    if (win.__TIME_COMPASS_TOGGLE__ === toggleDrawer) delete win.__TIME_COMPASS_TOGGLE__;
     window.removeEventListener('pagehide', onPageHide);
   }
 
   win.__TIME_COMPASS_CLEANUP__ = cleanup;
-  win.__TIME_COMPASS_TOGGLE__ = toggleDrawer;
   function onPageHide(e){if(!e.persisted)cleanup();}
   window.addEventListener('pagehide', onPageHide);
   const colorSchemeMq = win.matchMedia?.('(prefers-color-scheme: light)');
@@ -9088,7 +9042,6 @@
   applyTheme();
   doc.documentElement.appendChild(host);
   syncEntryPoints();
-  registerTimeCompassSlash();
   bind();
   scheduleReleaseCheck();
 })();
