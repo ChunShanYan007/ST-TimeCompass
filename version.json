@@ -1,8 +1,16 @@
 {
   "id": "st-time-compass",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "repository": "ChunShanYan007/ST-TimeCompass",
   "history": [
+    {
+      "ver": "v0.3.2",
+      "date": "2026-12-25",
+      "items": [
+        "新增斜杠命令 /shixi（别名 /timecompass、/时隙），可直接写入酒馆原生 Quick Reply / QR 助手按钮随时开关时隙面板，并兼容 TauriTavern 延迟初始化。",
+        "优化「QR 快捷栏」按钮挂载方式：优先并入原生 #qr--bar .qr--buttons 容器以便 QR 助手识别收纳，且不会抢回已被收纳移走的按钮。"
+      ]
+    },
     {
       "ver": "v0.3.1",
       "date": "2026-12-23",
