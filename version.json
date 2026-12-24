@@ -3,20 +3,12 @@
   "version": "0.3.3",
   "repository": "ChunShanYan007/ST-TimeCompass",
   "history": [
-    {
+        {
       "ver": "v0.3.3",
       "date": "2026-12-25",
       "items": [
-        "正式对接 QR 助手开放接口（qrAssistantExtensionApi）：开启「QR 快捷栏」后，扩展版时隙会自动收进 QR 助手菜单并隐藏原按钮，同时支持白名单放回外层栏。",
-        "关闭「QR 快捷栏」或卸载扩展时自动清理 QR 助手注册项，兼容标准酒馆与 TauriTavern。"
-      ]
-    },
-    {
-      "ver": "v0.3.2",
-      "date": "2026-12-25",
-      "items": [
-        "新增斜杠命令 /shixi（别名 /timecompass、/时隙），可直接写入酒馆原生 Quick Reply / QR 助手按钮随时开关时隙面板，并兼容 TauriTavern 延迟初始化。",
-        "优化「QR 快捷栏」按钮挂载方式：优先并入原生 #qr--bar .qr--buttons 容器以便 QR 助手识别收纳，且不会抢回已被收纳移走的按钮。"
+        "适配 QR 助手快捷收纳：开启「QR 快捷栏」后，扩展版时隙会自动收进 QR 助手菜单并隐藏原按钮，同时支持白名单放回外层栏。",
+        "关闭「QR 快捷栏」或卸载扩展时自动清理按钮入口，兼容标准酒馆与 TauriTavern。"
       ]
     },
     {
